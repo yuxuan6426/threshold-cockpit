@@ -146,7 +146,8 @@
   async function detectGateway() {
     var badge = $("gateway-status");
     var hint = $("ask-mode-hint");
-    var candidates = Array.from(new Set([root + "api/health", "/api/health"].map(function (url) { return new URL(url, location.href).pathname; })));
+    var candidates = state.manifest && state.manifest.static_only ? [] :
+      Array.from(new Set([root + "api/health", "/api/health"].map(function (url) { return new URL(url, location.href).pathname; })));
     for (var i = 0; i < candidates.length; i++) {
       var ctrl = new AbortController();
       var timer = setTimeout(function () { ctrl.abort(); }, 2000);
