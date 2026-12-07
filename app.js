@@ -37,8 +37,9 @@
     }).join("");
   }
 
-  /* ---------- theme & screen mode ---------- */
+  /* ---------- theme, layout & screen mode ---------- */
   var themeBtn = document.getElementById("theme-toggle");
+  var layoutBtn = document.getElementById("layout-toggle");
   var savedTheme = T.store.get("threshold-theme-v2");
   var urlTheme = params.get("theme");
   var baseTheme = (urlTheme === "paper" || urlTheme === "cockpit") ? urlTheme : (savedTheme === "paper" ? "paper" : "cockpit");
@@ -46,11 +47,25 @@
   function applyTheme(theme, persist) {
     html.setAttribute("data-theme", theme);
     if (persist) T.store.set("threshold-theme-v2", theme);
-    if (themeBtn) themeBtn.textContent = theme === "paper" ? "切换指挥舱" : "切换纸面版";
+    if (themeBtn) themeBtn.textContent = theme === "paper" ? "切换深色版" : "切换纸面版";
   }
+  function applyLayout(layout, persist) {
+    var isScreen = layout === "cockpit-screen";
+    html.setAttribute("data-layout", isScreen ? "cockpit-screen" : "editorial");
+    if (persist) T.store.set("threshold-layout-v1", isScreen ? "cockpit-screen" : "editorial");
+    if (layoutBtn) {
+      layoutBtn.setAttribute("aria-pressed", String(isScreen));
+      layoutBtn.textContent = isScreen ? "返回数字报版面" : "切换大屏态势";
+    }
+  }
+  var isScreenParam = params.get("screen") === "1" || params.get("layout") === "screen";
+  var savedLayout = T.store.get("threshold-layout-v1");
+  var baseLayout = isScreenParam ? "cockpit-screen" : (savedLayout === "cockpit-screen" ? "cockpit-screen" : "editorial");
   html.setAttribute("data-screen", params.get("screen") === "1" ? "on" : "off");
   applyTheme(baseTheme, false);
+  applyLayout(baseLayout, false);
   if (themeBtn) themeBtn.addEventListener("click", function () { applyTheme(html.getAttribute("data-theme") === "paper" ? "cockpit" : "paper", true); });
+  if (layoutBtn) layoutBtn.addEventListener("click", function () { applyLayout(html.getAttribute("data-layout") === "cockpit-screen" ? "editorial" : "cockpit-screen", true); });
   setTimeout(function () { if (T.activeAnims() === 0) html.setAttribute("data-anim-ready", "true"); }, 950);
 
   /* ---------- reading progress ---------- */

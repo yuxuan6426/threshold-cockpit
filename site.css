@@ -486,7 +486,10 @@ html[data-screen="on"] .masthead-creed { display: none; }
 [data-theme="paper"] .table-wrap { border-top-color: var(--p-rule-heavy); border-bottom-color: var(--p-rule-heavy); }
 [data-theme="paper"] .site-footer { border-top-color: var(--p-rule-heavy); }
 
-/* ===== 15c. 阈值防火墙态势舱 (cyber-theater) ===== */
+/* ===== 15c. 双版面切换（默认深度数字报 / 一键大屏态势） & 态势雷达舱 ===== */
+html[data-layout="editorial"] .cyber-theater,
+html[data-layout="editorial"] .live-ticker-bar,
+html[data-layout="editorial"] .agenda-strip { display: none; }
 @property --ct-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .cyber-theater { margin-top: 1rem; padding: 0; isolation: isolate; border-top-width: 3px; }
 .cyber-theater::before { top: 0; left: 0; }
