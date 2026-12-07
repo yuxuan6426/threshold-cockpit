@@ -1,0 +1,29 @@
+@font-face {
+  font-family: "Daily Song";
+  src: url("fonts/daily-song.woff") format("woff");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Daily Times";
+  src: url("fonts/tinos-regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F;
+}
+@font-face {
+  font-family: "Daily Times";
+  src: url("fonts/tinos-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-024F;
+}
+
+:root {
+  --font-serif: "Times New Roman", "Daily Times", "Daily Song", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}

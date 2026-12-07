@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "revision": "f79b01cebc43",
+  "built_at": "2026-12-07T16:31:48+08:00",
+  "issue": {
+    "label": "创刊号 · 第 1 期",
+    "published_date": "2026-12-07"
+  },
+  "snapshot": {
+    "date": "2026-12-07",
+    "verified_at": "2026-12-07T10:55:02+08:00",
+    "catalog_rows": 23897,
+    "distinct_codes": 23476,
+    "detail_tables": 578,
+    "diff": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0,
+      "added_codes": [],
+      "removed_codes": [],
+      "changed_codes": [],
+      "required_changed": [],
+      "crawled_at": "2026-12-07T10:55:02+08:00"
+    }
+  },
+  "changed": [
+    "bundle"
+  ],
+  "history": [
+    {
+      "revision": "7f4ae7ceb72a",
+      "at": "2026-12-07T10:43:26+08:00",
+      "note": "目录重爬：新增 0 / 移除 0 / 变更 0；详情表更新 40 张"
+    },
+    {
+      "revision": "bc9b9ef28f2a",
+      "at": "2026-12-07T11:04:36+08:00",
+      "note": "本机档案重算"
+    },
+    {
+      "revision": "09f05278de3b",
+      "at": "2026-12-07T11:12:40+08:00",
+      "note": "内容版本变更"
+    },
+    {
+      "revision": "ac7d8c99c230",
+      "at": "2026-12-07T13:18:40+08:00",
+      "note": "内容版本变更"
+    },
+    {
+      "revision": "f79b01cebc43",
+      "at": "2026-12-07T15:48:12+08:00",
+      "note": "内容版本变更"
+    }
+  ]
+}

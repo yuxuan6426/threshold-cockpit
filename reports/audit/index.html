@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cockpit" data-screen="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="全量扫描 23,897 条原始目录记录并对 578 张高价值企业表执行字段级压力测试，建立防止 AI 在 5 行预览切片上编造结论的门控标准。">
+  <title>两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与四大实测陷阱｜阈值 THE THRESHOLD</title>
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body data-page="report" data-study-id="audit" data-root="../../">
+<a class="skip" href="#article-content">跳到正文内容</a>
+
+<div class="shell">
+  <header class="article-topbar" id="top">
+    <a class="article-brand" href="../../">
+      <span class="b-zh">阈值</span>
+      <span class="b-en">THE THRESHOLD</span>
+    </a>
+    <nav aria-label="报告快速切换" class="nav-links" style="font-size:0.85rem">
+      <a href="../../">← 返回头版</a>
+      <a href="../manufacturing/" >智造亩均</a>
+      <a href="../innovation/" >专精特新</a>
+      <a href="../trade/" >商贸出海</a>
+      <a href="../audit/" aria-current="page">全景审计</a>
+    </nav>
+    <div class="sb-right">
+      <span class="fx-chip num" id="fx-chip" title="数据基准">数据基准 <b>2026-12-07</b> · 全省 12 节点同步</span>
+      <button type="button" class="sb-toggle" id="theme-toggle">切换纸面版</button>
+    </div>
+  </header>
+
+  <div class="article-hero">
+    <div class="eyebrow-row">
+      <span class="rubric-tag">全景审计 · 数据治理底座</span>
+      <span class="tier-badge">T0 零抽样偏差母体普查（N = 23,476）</span>
+      <span class="nav-tag">2026-12-07</span>
+    </div>
+    <h1>两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与四大实测陷阱</h1>
+    <p class="article-subtitle">全量扫描 23,897 条原始目录记录并对 578 张高价值企业表执行字段级压力测试，建立防止 AI 在 5 行预览切片上编造结论的门控标准。</p>
+  </div>
+
+  <div class="article-grid">
+    <aside class="article-rail" aria-label="章节目录与可复现数据护照">
+      <nav class="rail-box" aria-label="文章目录">
+        <h2>章节导航</h2>
+        <ul class="toc-list">
+          <li><a href="#sec-abstract">核心摘要与经营命题</a></li>
+          <li><a href="#sec-results">图文实证与横向对标</a></li>
+          <li><a href="#sec-workbench">企业参数对标自检器</a></li>
+          <li><a href="#sec-boundary">口径规范与权威出处</a></li>
+        </ul>
+      </nav>
+
+      <div class="rail-box">
+        <h2>内参实证档案</h2>
+        <dl class="passport-dl">
+          <div><dt>证据门控等级</dt><dd>T0 零抽样偏差母体普查（N = 23,476）</dd></div>
+          <div><dt>数据监测基准</dt><dd class="num">2026-12-07 · 23,476 项</dd></div>
+          <div><dt>覆盖行政节点</dt><dd>浙江省本级及 11 设区市</dd></div>
+        </dl>
+        <div class="rail-downloads">
+          <a class="btn-primary" href="../../#ask-desk">启动智能问数研判 →</a>
+          <a class="btn-ghost" href="../../">返回全省指挥大屏</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="article-main" id="article-content" tabindex="-1">
+      <section id="sec-abstract">
+        <h2>核心摘要与经营命题</h2>
+        <div class="agenda-strip" style="margin:0 0 1.15rem">
+          <span class="agenda-label">决策问题</span>
+          <p class="agenda-text">当政务开放接口只返回最多 5 行预览且混杂脱敏掩码与口径漂移时，AI 系统凭什么判断一张表能不能用于企业经营决策？</p>
+          <span></span>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+          <div class="kpi-card accent"><div class="kpi-label">去重后唯一资源编码</div><div class="kpi-value num">23,476</div><div class="kpi-delta">原始目录 23,897 行 · <span>发现 383 组重复编码</span></div></div>
+<div class="kpi-card"><div class="kpi-label">无冲突有效开放表</div><div class="kpi-value num">19,956</div><div class="kpi-delta">剔除 56 项开放属性冲突 · <span>OpenType=A 且有记录</span></div></div>
+<div class="kpi-card"><div class="kpi-label">100% 完备母体表</div><div class="kpi-value num">457 张</div><div class="kpi-delta">仅占有效开放表 2.29% · <span>dataCount ≤ 5 零截断</span></div></div>
+<div class="kpi-card"><div class="kpi-label">实测详情表拦截异常</div><div class="kpi-value num">29 张</div><div class="kpi-delta">抽检 578 张高价值表 · <span>掩码/空壳/自然人字段</span></div></div>
+        </div>
+        <div class="prose">
+          <p>「表多但切片浅」是核心结构特征：19,956 张有效无条件开放表中，声明行数 ≥ 500 行的达 7,052 张（占 35.3%），而接口单次仅返回 5 行预览；100% 完备无截断表仅 457 张。若不区分母体完备度，任何单表均值或趋势外推都会产生严重幸存者偏差。</p>
+<p>四大实测数据陷阱必须前置机审拦截：① 星号数值脱敏（如嘉兴亩均表标为无条件开放，但核心指标返回 `6**6`）；② 表名与主体错位（如绍兴进出口分月表内嵌浙江省本级代码及掩码字符）；③ 空壳与全「无」占位（如丽水外贸月度表与宁波两化融合试点表）；④ 符号与时间元数据漂移（如宁波海关累计值出现负号、衢江社零简介年份与明细相差 5 年）。</p>
+<p>横向跨表联立与外部官方源补证是破局路径：围绕同一省级回流标准（如多市亩均表、多区县统计局月度同构表）横向拼合，辅以公共资源交易网等权威原件核验，可在受限接口下构建具备完整统计效力的企业决策研究。</p>
+        </div>
+      </section>
+
+      <section id="sec-results">
+        <h2>图文实证与横向对标</h2>
+        <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1rem">
+          宽屏采用 *Science* / *Nature* 论文级左文右图锚定并排，每项统计判断均与右侧矢量图表及权威机构出处逐一对应。
+        </p>
+        <div class="scrolly-pair"><div class="scrolly-text"><h3>图 1 · 23,897 行目录到 100% 完备母体表的六级阈值漏斗</h3><p>对本机全量目录（浙江省数据开放平台 · 全景目录库，23,897 行）执行确定性去重与冲突检测后，共识别 23,476 个唯一 sourceCode；其中受限开放 3,421 张、开放属性冲突 56 个，剔除后得到 19,956 张无冲突且有记录的无条件开放表（其余为无记录或空目录表）。</p><p>然而在 5 行预览接口约束下，声明总行数 ≤ 5 行的 100% 完备母体表仅 457 张（占 2.29%），而 500 行以上大表多达 7,052 张。本刊通过对 578 张企业核心表逐列体检，构建了跨表横向联立与官方原件补证的方法论。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">浙江开放数据全量目录六级证据筛选漏斗</div><div class="svg-stage stage-report" data-report-chart="audit_funnel"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">data/hzdata/catalog/浙江省数据开放平台 · 全景目录库 · catalog_audit.json</span></span></div></div></div>
+<div class="scrolly-pair"><div class="scrolly-text"><h3>图 2 · 浙江省本级与 11 设区市开放资源与企业表供给分布</h3><p>按行政归属拆解 19,956 张有效无条件开放表：杭州市（3,680 张）居首，金华市（2,272）、宁波市（2,066）、温州市（1,985）紧随其后；省本级 837 张（有效开放率 19.7%）。</p><p>在企业经营核心表簇（制造、科创、外贸、园区、招采）密度上，金华市、杭州市、宁波市 提供了最丰富的区县级平行统计表，使跨区县同口径拼表成为突破单表 5 行限制的最优路径。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">省级与 11 地市有效无条件开放表规模对比</div><div class="svg-stage stage-report" data-report-chart="audit_regions"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">data/hzdata/journal/audit_regions.csv</span></span></div></div></div>
+      </section>
+
+      <section id="sec-workbench">
+        <h2>企业参数对标与交互筛查器</h2>
+        <div class="tool-panel" id="study-tool-panel">
+          <h3>浙江省本级及 11 地市开放数据可用性排序器</h3><p style="font-size:0.86rem;color:var(--text-2)">切换指标查看各设区市在有效无条件开放表、企业核心表与 100% 完备母体表上的供给排名：</p><div class="tool-controls"><label class="field-group">排序维度<select id="aud-sort-select"><option value="open_valid_codes">按无冲突有效开放表总量（张）</option><option value="enterprise_codes">按企业经营核心开放表量（张）</option><option value="complete_1_5_codes">按 100% 完备母体表数量（张）</option><option value="open_valid_pct">按有效无条件开放率（%）</option></select></label></div><div class="tool-output num" id="aud-calc-out"></div>
+        </div>
+      </section>
+
+      <section id="sec-boundary">
+        <h2>口径规范与权威出处</h2>
+        <div class="boundary-box" style="font-size:0.92rem">
+          <strong>本篇阈值门控与适用范围：</strong>目录母体普查基准日为 2026-12-07 快照，详情抽检覆盖 578 张企业与经济统计表；所有被拦截异常表均保留原始编码进入「阈下线索池」，不作静默丢弃。
+        </div>
+        <h3 style="font-size:0.95rem;margin:1rem 0 0.5rem">采信权威机构与数据出处清单</h3>
+        <ul class="finding-list" style="margin-bottom:0">
+          <li>data/hzdata/catalog/浙江省数据开放平台 · 全景目录库（23,897 行全量目录快照）</li>
+<li>data/hzdata/analysis/catalog_audit.json（MATLAB R2021b 交叉复核一致）</li>
+<li>本机详情检验池（覆盖省级与全部 11 个设区市经信、科技、商务、统计、发改部门源表）</li>
+        </ul>
+        <div class="action-links" style="margin-top:1.25rem">
+          <a class="btn-primary" href="../../#ask-desk">针对本专题向智能研判台提问 →</a>
+          <a class="btn-ghost" href="../../">返回指挥大屏头版</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <p><strong>《阈值 THE THRESHOLD》· 全景审计 · 数据治理底座</strong></p>
+      <p style="margin-top:0.35rem">本刊数据来源于「第五元素·杭州｜AI × 数据创新赛」指定接口及浙江省数据开放平台（各资源提供单位详见正文及数据表），公开交叉核验补充自嘉兴市公共资源交易网与全球纺织网。全部整理、清洗、阈值门控与统计推论由参赛团队独立完成，不代表主办方或数据提供方立场。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../../">返回全省指挥大屏</a>
+      <a href="../../#ask-desk">智能实证研判台</a>
+      <a href="#top">回到页首 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="chart-tooltip" id="chart-tooltip" hidden></div>
+<div class="toast" id="live-toast" hidden role="status" aria-live="polite"></div>
+<script id="threshold-bundle" type="application/json">{"id": "audit", "rubric": "全景审计 · 数据治理底座", "threshold_tier": "T0 零抽样偏差母体普查（N = 23,476）", "title": "两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与四大实测陷阱", "subtitle": "全量扫描 23,897 条原始目录记录并对 578 张高价值企业表执行字段级压力测试，建立防止 AI 在 5 行预览切片上编造结论的门控标准。", "decision_question": "当政务开放接口只返回最多 5 行预览且混杂脱敏掩码与口径漂移时，AI 系统凭什么判断一张表能不能用于企业经营决策？", "lead_metrics": [{"label": "去重后唯一资源编码", "value": "23,476", "delta": "原始目录 23,897 行", "note": "发现 383 组重复编码"}, {"label": "无冲突有效开放表", "value": "19,956", "delta": "剔除 56 项开放属性冲突", "note": "OpenType=A 且有记录"}, {"label": "100% 完备母体表", "value": "457 张", "delta": "仅占有效开放表 2.29%", "note": "dataCount ≤ 5 零截断"}, {"label": "实测详情表拦截异常", "value": "29 张", "delta": "抽检 578 张高价值表", "note": "掩码/空壳/自然人字段"}], "key_takeaways": ["「表多但切片浅」是核心结构特征：19,956 张有效无条件开放表中，声明行数 ≥ 500 行的达 7,052 张（占 35.3%），而接口单次仅返回 5 行预览；100% 完备无截断表仅 457 张。若不区分母体完备度，任何单表均值或趋势外推都会产生严重幸存者偏差。", "四大实测数据陷阱必须前置机审拦截：① 星号数值脱敏（如嘉兴亩均表标为无条件开放，但核心指标返回 `6**6`）；② 表名与主体错位（如绍兴进出口分月表内嵌浙江省本级代码及掩码字符）；③ 空壳与全「无」占位（如丽水外贸月度表与宁波两化融合试点表）；④ 符号与时间元数据漂移（如宁波海关累计值出现负号、衢江社零简介年份与明细相差 5 年）。", "横向跨表联立与外部官方源补证是破局路径：围绕同一省级回流标准（如多市亩均表、多区县统计局月度同构表）横向拼合，辅以公共资源交易网等权威原件核验，可在受限接口下构建具备完整统计效力的企业决策研究。"], "boundary": "目录母体普查基准日为 2026-12-07 快照，详情抽检覆盖 578 张企业与经济统计表；所有被拦截异常表均保留原始编码进入「阈下线索池」，不作静默丢弃。", "sources": ["data/hzdata/catalog/浙江省数据开放平台 · 全景目录库（23,897 行全量目录快照）", "data/hzdata/analysis/catalog_audit.json（MATLAB R2021b 交叉复核一致）", "本机详情检验池（覆盖省级与全部 11 个设区市经信、科技、商务、统计、发改部门源表）"], "charts": {"funnel": [{"stage": "目录原始总行数", "count": 23897, "note": "239 页全量抓取"}, {"stage": "唯一资源编码 (sourceCode)", "count": 23476, "note": "合并 421 条重复目录行"}, {"stage": "无冲突且有记录开放表", "count": 19956, "note": "剔除受限表与 56 项权限冲突"}, {"stage": "企业经营核心相关开放表", "count": 3000, "note": "制造/创新/外贸/惠企/招采"}, {"stage": "已拉取并逐列体检高价值表", "count": 578, "note": "字段解析 + 脱敏/空壳/PII 扫描"}, {"stage": "100% 完备母体表 (全库基准)", "count": 457, "note": "返回行数 == 目录总行数"}], "regions": [{"region": "浙江省", "total_codes": 4258, "open_valid_codes": 837, "open_valid_pct": 19.7, "enterprise_codes": 158, "complete_1_5_codes": 8, "complete_pct": 0.96}, {"region": "杭州市", "total_codes": 3686, "open_valid_codes": 3680, "open_valid_pct": 99.8, "enterprise_codes": 429, "complete_1_5_codes": 37, "complete_pct": 1.01}, {"region": "金华市", "total_codes": 2272, "open_valid_codes": 2272, "open_valid_pct": 100.0, "enterprise_codes": 459, "complete_1_5_codes": 43, "complete_pct": 1.89}, {"region": "宁波市", "total_codes": 2066, "open_valid_codes": 2066, "open_valid_pct": 100.0, "enterprise_codes": 403, "complete_1_5_codes": 30, "complete_pct": 1.45}, {"region": "温州市", "total_codes": 1985, "open_valid_codes": 1985, "open_valid_pct": 100.0, "enterprise_codes": 244, "complete_1_5_codes": 39, "complete_pct": 1.96}, {"region": "绍兴市", "total_codes": 1822, "open_valid_codes": 1822, "open_valid_pct": 100.0, "enterprise_codes": 216, "complete_1_5_codes": 29, "complete_pct": 1.59}, {"region": "台州市", "total_codes": 1709, "open_valid_codes": 1659, "open_valid_pct": 97.1, "enterprise_codes": 341, "complete_1_5_codes": 6, "complete_pct": 0.36}, {"region": "衢州市", "total_codes": 1581, "open_valid_codes": 1581, "open_valid_pct": 100.0, "enterprise_codes": 240, "complete_1_5_codes": 80, "complete_pct": 5.06}, {"region": "嘉兴市", "total_codes": 1230, "open_valid_codes": 1229, "open_valid_pct": 99.9, "enterprise_codes": 201, "complete_1_5_codes": 23, "complete_pct": 1.87}, {"region": "湖州市", "total_codes": 1071, "open_valid_codes": 1057, "open_valid_pct": 98.7, "enterprise_codes": 100, "complete_1_5_codes": 66, "complete_pct": 6.24}, {"region": "丽水市", "total_codes": 1039, "open_valid_codes": 1033, "open_valid_pct": 99.4, "enterprise_codes": 136, "complete_1_5_codes": 70, "complete_pct": 6.78}, {"region": "舟山市", "total_codes": 757, "open_valid_codes": 735, "open_valid_pct": 97.1, "enterprise_codes": 73, "complete_1_5_codes": 26, "complete_pct": 3.54}], "traps": [{"trap": "数值星号掩码伪装明文", "example_agency": "嘉兴市经信部门 · 省回流季度库", "example_title": "嘉兴市规上工业亩均增加值信息", "symptom": "OpenType=A，但核心数值返回 '6**6'、'5***'", "action": "拦截出跨城均值，转入阈下线索"}, {"trap": "表名属地与内嵌主体错配", "example_agency": "绍兴市经信部门 · 进出口分月进度库", "example_title": "绍兴市进出口分月进度统计信息", "symptom": "地区名称实为『浙江省』且进口值含星号串", "action": "校验行政区划码，禁止归入绍兴"}, {"trap": "累计指标正负号反转", "example_agency": "宁波海关 · 农水产品进出口库", "example_title": "宁波市农产品进出口额信息", "symptom": "当月值 206,387.9 万元，1-12月累计却为 -206,386.9", "action": "算术一致性校验自动告警"}, {"trap": "无条件开放空壳/全『无』记录", "example_agency": "丽水市商务部门 · 外贸月度库 / 宁波市经信局 · 两化融合试点库", "example_title": "丽水企业外贸月度表 / 宁波两化融合表", "symptom": "返回 5 行全为『无』或空字符串，绩效分全 null", "action": "有效非空率门控（>0 方可入库）"}, {"trap": "目录简介年份与明细脱节", "example_agency": "衢江区统计局 · 社会消费品零售库", "example_title": "衢江区社会消费品零售总额统计信息", "symptom": "目录简介写 2023–2026 年，实测 5 行明细为 2018–2022", "action": "强制以明细内嵌时间列为准"}]}, "narrative": [{"kicker": "图 1 · 23,897 行目录到 100% 完备母体表的六级阈值漏斗", "paragraphs": ["对本机全量目录（浙江省数据开放平台 · 全景目录库，23,897 行）执行确定性去重与冲突检测后，共识别 23,476 个唯一 sourceCode；其中受限开放 3,421 张、开放属性冲突 56 个，剔除后得到 19,956 张无冲突且有记录的无条件开放表（其余为无记录或空目录表）。", "然而在 5 行预览接口约束下，声明总行数 ≤ 5 行的 100% 完备母体表仅 457 张（占 2.29%），而 500 行以上大表多达 7,052 张。本刊通过对 578 张企业核心表逐列体检，构建了跨表横向联立与官方原件补证的方法论。"], "chart": "audit_funnel", "chart_title": "浙江开放数据全量目录六级证据筛选漏斗", "sources": "data/hzdata/catalog/浙江省数据开放平台 · 全景目录库 · catalog_audit.json"}, {"kicker": "图 2 · 浙江省本级与 11 设区市开放资源与企业表供给分布", "paragraphs": ["按行政归属拆解 19,956 张有效无条件开放表：杭州市（3,680 张）居首，金华市（2,272）、宁波市（2,066）、温州市（1,985）紧随其后；省本级 837 张（有效开放率 19.7%）。", "在企业经营核心表簇（制造、科创、外贸、园区、招采）密度上，金华市、杭州市、宁波市 提供了最丰富的区县级平行统计表，使跨区县同口径拼表成为突破单表 5 行限制的最优路径。"], "chart": "audit_regions", "chart_title": "省级与 11 地市有效无条件开放表规模对比", "sources": "data/hzdata/journal/audit_regions.csv"}]}</script>
+<script src="../../core.js"></script>
+<script src="../../charts.js"></script>
+<script src="../../live.js"></script>
+<script src="../../app.js"></script>
+</body>
+</html>
