@@ -493,14 +493,13 @@ html[data-screen="on"] .masthead-creed { display: none; }
 .cyber-theater::after { right: 0; bottom: 0; }
 .cyber-theater > * { position: relative; z-index: 2; }
 .ct-ambient { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-.ct-grid { position: absolute; inset: -25%; background-image:
-    linear-gradient(rgba(56,189,248,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56,189,248,.06) 1px, transparent 1px);
-  background-size: 34px 34px; animation: ct-grid-drift 28s linear infinite; }
-.ct-scan { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px); animation: ct-scan 7s linear infinite; }
-.ct-beam { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(56,189,248,.18) 50%, transparent 60%); background-size: 260% 100%; animation: ct-beam 7s var(--ease) infinite; }
-.ct-frame { position: absolute; inset: 0; padding: 2px; background: conic-gradient(from var(--ct-angle), transparent 0deg, var(--cyan) 45deg, transparent 90deg, transparent 180deg, var(--accent) 225deg, transparent 270deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: ct-border-spin 11s linear infinite; }
+.ct-grid { position: absolute; inset: 0; background-image:
+    linear-gradient(rgba(56,189,248,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.035) 1px, transparent 1px);
+  background-size: 36px 36px; opacity: .7; }
+.ct-scan { position: absolute; inset: 0; background: radial-gradient(65% 80% at 50% 42%, rgba(56,189,248,.07), transparent 72%); }
+.ct-beam { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(56,189,248,.09) 50%, transparent 58%); background-size: 280% 100%; animation: ct-beam 11s ease-in-out infinite; }
+.ct-frame { position: absolute; inset: 0; border: 1px solid rgba(56,189,248,.16); pointer-events: none; }
 @keyframes ct-grid-drift { to { transform: translate3d(34px, 34px, 0); } }
 @keyframes ct-scan { to { background-position: 0 40px; } }
 @keyframes ct-beam { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
@@ -551,7 +550,7 @@ html[data-screen="on"] .masthead-creed { display: none; }
 .ct-counter.tone-jade { border-left-color: var(--jade); }
 .ct-counter.tone-crimson { border-left-color: var(--accent); }
 .ct-counter.tone-cyan { border-left-color: var(--cyan); }
-.ct-counter.tone-alert { border-left-color: var(--gold); animation: ct-alert 3.4s ease-in-out infinite; }
+.ct-counter.tone-alert { border-left-color: var(--gold); }
 .ct-c-lbl { font-size: .72rem; color: var(--text-2); }
 .ct-c-val { font-size: 1.08rem; font-weight: 700; line-height: 1.15; color: var(--text-0); overflow-wrap: anywhere; }
 .ct-c-val small { font-size: .78rem; font-weight: 600; color: var(--text-2); }
@@ -571,18 +570,18 @@ html[data-screen="on"] .masthead-creed { display: none; }
 .ct-axes line { stroke: var(--cyan); stroke-opacity: .18; stroke-width: 1; }
 .ct-axes .ct-axis-diag { stroke-opacity: .09; stroke-dasharray: 2 7; }
 .ct-compass text { font-size: 9px; fill: var(--text-2); letter-spacing: .1em; }
-.ct-land { fill: var(--cyan); fill-opacity: .07; stroke: var(--cyan); stroke-width: 1.3; stroke-opacity: .7; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(56,189,248,.45)); }
-.ct-island { fill: var(--cyan); fill-opacity: .1; stroke: var(--cyan); stroke-width: 1; stroke-opacity: .6; }
-.ct-mesh path { fill: none; stroke: var(--cyan); stroke-opacity: .16; stroke-width: .9; stroke-dasharray: 2 4; }
-.ct-sweep-wedge { fill: var(--cyan); fill-opacity: .13; }
-.ct-sweep-edge { fill: none; stroke: var(--cyan); stroke-opacity: .85; stroke-width: 2; }
-#theater-sweep { transform-origin: 0 0; animation: ct-spin 6.4s linear infinite; }
-.cyber-radar-svg .ct-shield { fill: none; stroke: var(--jade); stroke-opacity: .55; stroke-width: 1.3; stroke-dasharray: 6 5; animation: ct-spin 22s linear infinite; transform-origin: 315px 102px; }
-.ct-arc { fill: none; stroke: var(--cyan); stroke-opacity: .3; stroke-width: 1.1; }
-.ct-tone-jade .ct-arc { stroke: var(--jade); }
+.ct-land { fill: url(#ct-land-grad); stroke: rgba(56,189,248,.62); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(56,189,248,.22)); }
+.ct-island { fill: rgba(56,189,248,.12); stroke: rgba(56,189,248,.52); stroke-width: 1; }
+.ct-mesh path { fill: none; stroke: rgba(56,189,248,.12); stroke-width: .85; stroke-dasharray: 2 5; }
+.ct-sweep-wedge { fill: url(#ct-sweep-grad); }
+.ct-sweep-edge { fill: none; stroke: rgba(56,189,248,.78); stroke-width: 1.6; filter: url(#ct-glow); }
+#theater-sweep { transform-origin: 0 0; animation: ct-spin 8.5s linear infinite; }
+.cyber-radar-svg .ct-shield { fill: none; stroke: rgba(16,185,129,.52); stroke-width: 1.1; stroke-dasharray: 4 6; animation: ct-spin 26s linear infinite; transform-origin: 315px 102px; }
+.ct-arc { fill: none; stroke: rgba(56,189,248,.22); stroke-width: 1; }
+.ct-tone-jade .ct-arc { stroke: rgba(16,185,129,.22); }
 .ct-comet, .ct-comet-head { fill: none; stroke-linecap: round; }
-.ct-comet { stroke: var(--cyan); stroke-opacity: .6; stroke-width: 2.4; stroke-dasharray: 20 130; animation: ct-comet var(--ct-dur, 3s) linear var(--ct-delay, 0s) infinite; }
-.ct-comet-head { stroke: #EAF6FF; stroke-width: 3.2; stroke-dasharray: 4 130; animation: ct-comet-head var(--ct-dur, 3s) linear var(--ct-delay, 0s) infinite; }
+.ct-comet { stroke: var(--cyan); stroke-opacity: .72; stroke-width: 2; stroke-dasharray: 18 132; filter: url(#ct-glow); animation: ct-comet var(--ct-dur, 3.4s) cubic-bezier(.4,0,.2,1) var(--ct-delay, 0s) infinite; }
+.ct-comet-head { stroke: #FFFFFF; stroke-width: 2.8; stroke-dasharray: 3.5 132; filter: url(#ct-glow); animation: ct-comet-head var(--ct-dur, 3.4s) cubic-bezier(.4,0,.2,1) var(--ct-delay, 0s) infinite; }
 .ct-tone-jade .ct-comet { stroke: var(--jade); }
 @keyframes ct-comet { from { stroke-dashoffset: 20; } to { stroke-dashoffset: -100; } }
 @keyframes ct-comet-head { from { stroke-dashoffset: 4; } to { stroke-dashoffset: -116; } }
