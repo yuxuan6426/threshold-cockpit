@@ -357,6 +357,202 @@
     renderStudies();
     T.countUpAll(document);
 
+    /* ---------- cyber theater: radar arcs, shockwaves and the live battle feed ----------
+       Ambient motion never touches T.activeAnims(), so data-anim-ready still flips to
+       "true" within the boot budget while the radar keeps sweeping. */
+    (function () {
+      var root = document.getElementById("cyber-theater");
+      if (!root) return;
+      var feed = document.getElementById("theater-feed");
+      var svg = root.querySelector(".cyber-radar-svg");
+      var pauseBtn = document.getElementById("theater-pause");
+      var readout = document.getElementById("theater-readout");
+      if (!feed || !svg) return;
+
+      var items = Array.prototype.slice.call(feed.querySelectorAll(".ct-feed-item"));
+      var nodes = Array.prototype.slice.call(svg.querySelectorAll("[data-radar-region]"));
+      var arcs = {};
+      Array.prototype.forEach.call(svg.querySelectorAll(".ct-arc"), function (p) {
+        arcs[p.getAttribute("data-arc-region")] = p;
+      });
+      var eventArc = svg.querySelector("#theater-event-arc");
+      var shockA = svg.querySelector("#theater-shock-a");
+      var shockB = svg.querySelector("#theater-shock-b");
+      var hubRipple = svg.querySelector("#theater-hub-ripple");
+      var reticle = svg.querySelector("#theater-reticle");
+      var lock = svg.querySelector("#theater-lock");
+      var hubDot = svg.querySelector(".ct-node-hub .ct-node-dot");
+
+      var userPaused = false;
+      var hoverPaused = false;
+      var raf = 0;
+      var lastTs = 0;
+      var clock = 0;
+      var nextAt = 0;
+      var cursor = 0;
+      var ev = null;
+      var STEP = 2400;
+
+      function setState(state) { root.setAttribute("data-theater-state", state); }
+
+      function highlight(idx) {
+        for (var i = 0; i < items.length; i++) items[i].classList.toggle("is-active", i === idx);
+        var item = items[idx];
+        if (!item) return;
+        var top = item.offsetTop - feed.offsetTop;
+        feed.scrollTop = Math.max(0, top - feed.clientHeight / 2 + item.offsetHeight / 2);
+      }
+
+      function clearEvent() {
+        ev = null;
+        eventArc.style.opacity = "0";
+        shockA.setAttribute("r", "0"); shockA.style.opacity = "0";
+        shockB.setAttribute("r", "0"); shockB.style.opacity = "0";
+        hubRipple.setAttribute("r", "0"); hubRipple.style.opacity = "0";
+        reticle.style.opacity = "0";
+      }
+
+      function fire(idx) {
+        var item = items[idx];
+        if (!item) return;
+        highlight(idx);
+        var tone = item.getAttribute("data-tone") || "issue";
+        var arc = arcs[item.getAttribute("data-region")];
+        if (!arc) { clearEvent(); return; }
+        eventArc.setAttribute("d", arc.getAttribute("d"));
+        eventArc.setAttribute("class", "ct-event-arc tone-" + tone);
+        reticle.setAttribute("class", "ct-reticle tone-" + tone);
+        shockA.setAttribute("class", "ct-shock ct-shock-a tone-" + tone);
+        shockB.setAttribute("class", "ct-shock ct-shock-b tone-" + tone);
+        ev = {
+          start: clock,
+          tone: tone,
+          ix: parseFloat(arc.getAttribute("data-ix")) || 0,
+          iy: parseFloat(arc.getAttribute("data-iy")) || 0,
+          s: parseFloat(arc.getAttribute("data-s")) || 0.62,
+          hx: hubDot ? parseFloat(hubDot.getAttribute("cx")) : 315,
+          hy: hubDot ? parseFloat(hubDot.getAttribute("cy")) : 102
+        };
+      }
+
+      function renderEvent() {
+        if (!ev) return;
+        var p = (clock - ev.start) / STEP;
+        if (p >= 1 || p < 0) { clearEvent(); return; }
+        var travel = T.clamp(p / 0.42, 0, 1);
+        var stop = ev.tone === "issue" ? 1 : ev.s;
+        eventArc.style.strokeDashoffset = (16 - 100 * travel * stop).toFixed(2);
+        eventArc.style.opacity = p < 0.82 ? "1" : String(Math.max(0, (1 - p) / 0.18));
+        if (ev.tone === "issue") {
+          var rp = T.clamp((p - 0.4) / 0.45, 0, 1);
+          hubRipple.setAttribute("r", (6 + rp * 26).toFixed(1));
+          hubRipple.style.opacity = rp > 0 && rp < 1 ? String(1 - rp) : "0";
+          shockA.setAttribute("r", "0"); shockA.style.opacity = "0";
+          shockB.setAttribute("r", "0"); shockB.style.opacity = "0";
+          reticle.style.opacity = "0";
+          return;
+        }
+        var ip = T.clamp((p - 0.42) / 0.4, 0, 1);
+        var ip2 = T.clamp((p - 0.52) / 0.38, 0, 1);
+        shockA.setAttribute("cx", ev.ix); shockA.setAttribute("cy", ev.iy);
+        shockA.setAttribute("r", (4 + ip * 24).toFixed(1));
+        shockA.style.opacity = ip > 0 && ip < 1 ? String(1 - ip) : "0";
+        shockB.setAttribute("cx", ev.ix); shockB.setAttribute("cy", ev.iy);
+        shockB.setAttribute("r", (4 + ip2 * 24).toFixed(1));
+        shockB.style.opacity = ip2 > 0 && ip2 < 1 ? String(1 - ip2) : "0";
+        reticle.setAttribute("transform", "translate(" + ev.ix.toFixed(1) + " " + ev.iy.toFixed(1) + ")");
+        reticle.style.opacity = p > 0.42 && p < 0.9 ? "1" : "0";
+        hubRipple.setAttribute("r", "0"); hubRipple.style.opacity = "0";
+      }
+
+      function frame(ts) {
+        if (!raf) return;
+        clock += lastTs ? Math.min(80, ts - lastTs) : 16;
+        lastTs = ts;
+        if (clock >= nextAt && !hoverPaused) {
+          fire(cursor % items.length);
+          cursor = (cursor + 1) % items.length;
+          nextAt = clock + STEP;
+        }
+        renderEvent();
+        raf = requestAnimationFrame(frame);
+      }
+
+      function start() {
+        if (raf || T.reducedMotion()) return;
+        lastTs = 0;
+        raf = requestAnimationFrame(frame);
+      }
+      function stop() {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+      function sync() {
+        if (T.reducedMotion()) {
+          stop();
+          clearEvent();
+          setState("static");
+          highlight(0);
+          return;
+        }
+        setState(userPaused ? "paused" : "live");
+        if (userPaused) { stop(); return; }
+        start();
+      }
+
+      function lockRegion(region) {
+        var node = null;
+        for (var i = 0; i < nodes.length; i++) {
+          var on = nodes[i].getAttribute("data-radar-region") === region;
+          nodes[i].classList.toggle("is-locked", on);
+          nodes[i].setAttribute("aria-pressed", String(on));
+          if (on) node = nodes[i];
+        }
+        if (node && lock) {
+          var dot = node.querySelector(".ct-node-dot");
+          lock.setAttribute("transform", "translate(" + dot.getAttribute("cx") + " " + dot.getAttribute("cy") + ")");
+          lock.classList.add("is-on");
+        }
+        var profile = (bundle.city_profiles || []).filter(function (p) { return p.region === region; })[0];
+        if (profile && readout) {
+          readout.innerHTML = '<span class="ct-ro-k">当前锁定节点</span><b>' + esc(region) + "</b> · 本刊健康分 " +
+            esc(String(profile.health_score)) + " · 有效开放表 " + T.fmt(profile.open_valid_codes) +
+            " 张 · 100% 完备表 " + T.fmt(profile.complete_1_5_codes) + " 张 · " + esc(profile.headline);
+        }
+        selectCity(region);
+      }
+
+      svg.addEventListener("click", function (e) {
+        var node = e.target && e.target.closest ? e.target.closest("[data-radar-region]") : null;
+        if (node) lockRegion(node.getAttribute("data-radar-region"));
+      });
+      svg.addEventListener("keydown", function (e) {
+        var node = e.target && e.target.closest ? e.target.closest("[data-radar-region]") : null;
+        if (node && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          lockRegion(node.getAttribute("data-radar-region"));
+        }
+      });
+      feed.addEventListener("mouseenter", function () { hoverPaused = true; });
+      feed.addEventListener("mouseleave", function () { hoverPaused = false; });
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", function () {
+          userPaused = pauseBtn.getAttribute("aria-pressed") !== "true";
+          pauseBtn.setAttribute("aria-pressed", String(userPaused));
+          pauseBtn.textContent = userPaused ? "恢复态势动效" : "暂停态势动效";
+          sync();
+        });
+      }
+      var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener("change", sync);
+        else if (mq.addListener) mq.addListener(sync);
+      }
+
+      lockRegion("温州市");
+      highlight(0);
+      sync();
+    })();
+
     /* ---------- ask desk ---------- */
     var modelWrap = document.getElementById("ask-model-wrap");
     var modelSelect = document.getElementById("ask-model-select");
