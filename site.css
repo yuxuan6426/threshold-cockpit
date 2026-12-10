@@ -762,3 +762,6 @@ html[data-layout="editorial"] .agenda-strip { display: none; }
   .ct-col + .ct-col { border-left: none; border-top: 1px solid var(--line); }
 }
 
+#zhejiang-trade-risk { margin-block: 1rem; padding: 1rem; border-left: 3px solid var(--accent); background: var(--bg-2); }
+#zhejiang-trade-risk .table-scroll { max-width: 100%; overflow-x: auto; }
+#zhejiang-trade-risk .data-table { min-width: 42rem; }

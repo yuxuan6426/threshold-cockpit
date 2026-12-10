@@ -621,6 +621,14 @@
       var text = String(q || "").toLowerCase();
       if (!text) return presets[0];
 
+      var normalized = text.replace(/[\s？?。！!]+/g, "");
+      var exact = presets.find(function (preset) {
+        return [preset.prompt].concat(preset.question_aliases || []).some(function (question) {
+          return String(question || "").toLowerCase().replace(/[\s？?。！!]+/g, "") === normalized;
+        });
+      });
+      if (exact) return exact;
+
       var cityId = "";
       for (var key in CITY_CARD_IDS) {
         if (Object.prototype.hasOwnProperty.call(CITY_CARD_IDS, key) && text.indexOf(key) !== -1) {

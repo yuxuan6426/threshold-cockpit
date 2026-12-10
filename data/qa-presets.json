@@ -579,5 +579,75 @@
       "丽水市经信局 · 专精特新专题库",
       "丽水市商务部门 · 外贸月度库"
     ]
+  },
+  {
+    "id": "q-zhejiang-eu-trade-risk",
+    "short_label": "欧盟 CBAM 外贸风险",
+    "prompt": "浙江企业如何核查欧盟 CBAM 外贸风险？",
+    "question_aliases": [
+      "浙江企业怎么核查CBAM",
+      "嘉兴宁波CBAM出口风险",
+      "浙江CBAM贸易暴露",
+      "欧盟碳边境调节机制如何影响浙江外贸"
+    ],
+    "keywords": [
+      "cbam",
+      "碳边境调节"
+    ],
+    "study_link": "reports/trade/#zhejiang-trade-risk",
+    "chart_ref": "",
+    "badge": "政策原文已核 · 暴露额待补证",
+    "sources": [
+      "义乌市政府",
+      "国际在线转引嘉兴日报",
+      "宁波晚报",
+      "欧盟出版局",
+      "欧盟委员会"
+    ],
+    "source_links": [
+      {
+        "id": "yiwu-june-2025",
+        "title": "义乌市政府 · 2025年六月商务数据小册子",
+        "site": "义乌市政府",
+        "url": "https://www.yw.gov.cn/art/2025/9/10/art_1229425075_4297448.html",
+        "locator": "一、对外贸易情况，第1表浙江省各市自营进出口情况，嘉兴市和宁波市行"
+      },
+      {
+        "id": "jiaxing-customs-release",
+        "title": "国际在线转引嘉兴日报 · 嘉兴海关上半年数据",
+        "site": "国际在线转引嘉兴日报",
+        "url": "https://city.cri.cn/20260730/61653a58-cbb1-4c71-9656-6c63af9c99c2.html",
+        "locator": "正文第一段，嘉兴海关公开的全市货物进出口数据"
+      },
+      {
+        "id": "ningbo-customs-release",
+        "title": "宁波晚报 · 宁波海关上半年数据",
+        "site": "宁波晚报",
+        "url": "https://epaper.cnnb.com.cn/nbwb/pc/content/202607/21/content_289077.html",
+        "locator": "正文第一段，宁波海关公开的全市货物进出口数据"
+      },
+      {
+        "id": "cbam-annex",
+        "title": "欧盟出版局 · CBAM 基础法规",
+        "site": "欧盟出版局",
+        "url": "https://publications.europa.eu/resource/celex/32023R0956",
+        "locator": "Regulation (EU) 2023/956，附件 I，7318 与 7604"
+      },
+      {
+        "id": "cbam-amendment",
+        "title": "欧盟出版局 · CBAM 修订法规",
+        "site": "欧盟出版局",
+        "url": "https://publications.europa.eu/resource/celex/32025R2083",
+        "locator": "Regulation (EU) 2025/2083，Article 1 与 Annex VII"
+      },
+      {
+        "id": "cbam-guidance",
+        "title": "欧盟委员会 · CBAM 法规和指南",
+        "site": "欧盟委员会",
+        "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en",
+        "locator": "Primary legislation 与实施补充法规目录"
+      }
+    ],
+    "answer": "**欧盟碳边境调节机制（CBAM） · 企业核查**\n\n贸易暴露额待补证。嘉兴、宁波、其他浙江设区市及浙江省级公开材料中，尚未取得可复核的 HS/CN 子类 × 欧盟目的地 × 同期出口金额联合表。嘉兴、宁波两期各有公开读数。自营进出口与货物贸易的统计口径待核，增速差暂置空。\n\n外贸与关务先从对欧订单抽取实报 HS/CN 编码，逐项核对附件 I 和映射，先复核钢铁紧固件与铝条、杆及型材。\n合规联络欧盟进口商或代理，按进口商与日历年核对适用货品累计净重、申报身份和规则例外。\n对编码命中的订单，由工厂核对生产地点、产品及核算边界，向进口商确认嵌入排放资料和各自交付时间。"
   }
 ]
