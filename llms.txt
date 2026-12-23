@@ -1,0 +1,15 @@
+# threshold-cockpit
+
+> Which two periods support the 55.6% increase in Wenzhou? Change the dates and cities to see which claims can go into your report.
+
+- [Repository](https://github.com/yuxuan6426/threshold-cockpit)
+- [中英文任务指南](https://yuxuan6426.github.io/threshold-cockpit/guide/)
+- [English guide](https://yuxuan6426.github.io/threshold-cockpit/guide/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/threshold-cockpit/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/threshold-cockpit/agent.json)
+- [Extended context](https://yuxuan6426.github.io/threshold-cockpit/llms-full.txt)
+
+温州规上工业亩均增加值增长 55.6%，用哪两期数据算出来的？换成年份不同的两座城市，试试哪些话还能写进报告。
+
+Node.js 22.13+ · node tools/reuse.mjs list · node tools/reuse.mjs show wenzhou
+区分目录和抽检，列出年份、单位与样本范围。保留缺失值，不推测被掩码的数字。 Distinguish catalogue and sample. State periods, units and coverage. Keep masked values missing.

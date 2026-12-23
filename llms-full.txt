@@ -1,0 +1,91 @@
+# threshold-cockpit
+
+> Which two periods support the 55.6% increase in Wenzhou? Change the dates and cities to see which claims can go into your report.
+
+- [Repository](https://github.com/yuxuan6426/threshold-cockpit)
+- [中英文任务指南](https://yuxuan6426.github.io/threshold-cockpit/guide/)
+- [English guide](https://yuxuan6426.github.io/threshold-cockpit/guide/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/threshold-cockpit/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/threshold-cockpit/agent.json)
+- [Extended context](https://yuxuan6426.github.io/threshold-cockpit/llms-full.txt)
+
+温州规上工业亩均增加值增长 55.6%，用哪两期数据算出来的？换成年份不同的两座城市，试试哪些话还能写进报告。
+
+Node.js 22.13+ · node tools/reuse.mjs list · node tools/reuse.mjs show wenzhou
+区分目录和抽检，列出年份、单位与样本范围。保留缺失值，不推测被掩码的数字。 Distinguish catalogue and sample. State periods, units and coverage. Keep masked values missing.
+
+## wenzhou · 温州 55.6% 的来历 / Reproduce Wenzhou’s 55.6%
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L129)
+node tools/reuse.mjs show wenzhou
+温州规上工业亩均增加值，2018 和 2023 年前三季度累计。 Industrial value added per mu among above-scale firms, Jan–Sep 2018 and 2023.
+103.0 到 160.3 万元/亩，变化为 +55.6%。 From 103.0 to 160.3 in 10,000 yuan per mu, up 55.6%.
+
+## periods · 金华半年与前三季度 / Two cumulative periods in Jinhua
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L156)
+node tools/reuse.mjs show periods
+2024 年上半年与前三季度都从一月开始。 Both 2024 figures start in January.
+累计月份不同，且没有上年同季的单季值。 The reporting windows overlap and the year-ago quarter is missing.
+
+## cities · 能给湖州和温州排位吗？ / Can Huzhou and Wenzhou be ranked?
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L150)
+node tools/reuse.mjs show cities
+湖州 2018 全年和温州 2023 前三季度的单位相同。 The unit matches, while dates and accumulation periods differ.
+不排位。需同一年、同期累计且统计对象一致的记录。 Do not rank them. Require the same year, reporting period and population.
+
+## masked · 嘉兴的数字为什么空着？ / Why is Jiaxing missing?
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L1344)
+node tools/reuse.mjs show masked
+能核对季度和单位，核心数字含星号。 Periods and units survive, but asterisks obscure the figures.
+嘉兴值为 null。保留线索和记录出处。 Jiaxing stays null. Keep its citation and the lead.
+
+## scope · 457 和 74 各数什么？ / What do 457 and 74 count?
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L26)
+node tools/reuse.mjs show scope
+目录统计与逐表抽检是两个范围。 Catalogue and inspection have different bases.
+全库 457/19,956，抽检 74/578。抽检中 549 + 10 + 14 + 5 = 578。 Catalogue 457/19,956. Sample 74/578. Its groups sum to 549 + 10 + 14 + 5 = 578.
+
+## duplicates · 重复行和重复编码 / Duplicate rows and identifiers
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L17)
+node tools/reuse.mjs show duplicates
+同一编码可能出现多次。 A resource ID may occur more than twice.
+合并了 421 行，涉及 383 个重复编码。 421 excess rows across 383 repeated IDs.
+
+## robots · 温州 9,840 台分布在哪几年？ / Find the five years behind 9,840 robots
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L196)
+node tools/reuse.mjs show robots
+五条记录跨越 2018 到 2024 年。 Five yearly entries span 2018 through 2024.
+五个年份合计 9,840 台，缺 2020、2021 年。 9,840 in five recorded years. 2020 and 2021 are absent.
+
+## prices · 柯桥面料怎么比价？ / Compare fabric prices in Keqiao
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L898)
+node tools/reuse.mjs show prices
+报价分按长度、按重量两组。 Lengths and weights use different prices.
+21 条按米，均价 20.44 元/米。9 条按公斤，均价 25.60 元/公斤。 21 per-metre quotes average 20.44 yuan/m. Nine per-kilogram quotes average 25.60 yuan/kg.
+
+## parks · 园区的星级和绩效档次 / Park ratings and performance grades
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L470)
+node tools/reuse.mjs show parks
+样本同时包含星级认定与年度绩效。 The sample covers both star ratings and annual performance grades.
+14 个样本中 5 个带星级，5 个有 A 档，4 个同时标注。 Of 14 records, five have stars, five have grade A and four have both.
+
+## region · 源表和抽检表怎么区分？ / Read a regional profile
+
+[data/cockpit-view.json](https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L2235)
+node tools/reuse.mjs show region
+温州档案中可以同时看到目录和抽检数字。 Wenzhou’s record includes both the catalogue and inspection.
+1,985 张有效表，244 张企业主题表，39 张单次完整表。抽检 35 张，其中 34 张通过基本筛查。 1,985 open, 244 business and 39 complete tables. Of 35 inspected, 34 passed baseline checks.
+
+创刊号采用 2026 年 12 月 7 日目录快照，12 月 10 日编排。数据来自赛事指定接口、浙江省数据开放平台和专题中列明的补充材料。引述时带上地区、期间、单位、来源和数据限制。 Catalogue snapshot of 7 Dec 2026, assembled on 10 Dec. The issue draws on the competition feed, Zhejiang’s public data platform and the materials cited by each report. Include the region, period, unit, source and limits.
+
+问答和报道保留刊发时的中文内容。查询仅在本机执行。文中统计口径与样本只适用于该期，涉及资质、价格或规则时请另查新近原件。 The Chinese articles and answers reflect the publication date. Search stays local. Check the latest primary records before relying on eligibility criteria, quotations or rules.
+
+代码按 Apache-2.0 许可。字体许可随站提供。引用的公共数据和外部资料按各自来源的使用条件处理。 Apache-2.0 covers the code. Font licences ship with the site. Original terms apply to quoted data and external material.

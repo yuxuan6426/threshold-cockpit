@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阈值 · 浙江公共数据读数指南</title>
+<meta name="description" content="温州规上工业亩均增加值增长 55.6%，用哪两期数据算出来的？换成年份不同的两座城市，试试哪些话还能写进报告。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><path d="M3 5h28v24H3zM3 12h28M8 17h7m-7 5h7"/><path d="M19 24V18m4 6V14m4 10V16" stroke="var(--accent)" stroke-width="2.5"/></g></svg><span>阈值 · 读数指南</span></a>
+<div class="links"><a href="#compare"><span lang="zh-CN" class="zh">比数字</span><span lang="en" class="en">Compare</span></a><a href="#scope"><span lang="zh-CN" class="zh">看分母</span><span lang="en" class="en">Counts</span></a><a href="#map"><span lang="zh-CN" class="zh">选地区</span><span lang="en" class="en">Regions</span></a><a href="#desk"><span lang="zh-CN" class="zh">问数台</span><span lang="en" class="en">Q&amp;A</span></a><a href="#find"><span lang="zh-CN" class="zh">复用</span><span lang="en" class="en">Reuse</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/threshold-cockpit" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section id="compare" class="shell paper">
+ <div class="dateline"><b><span lang="zh-CN" class="zh">阈值　创刊号</span><span lang="en" class="en">THE THRESHOLD　№ 01</span></b><span><span lang="zh-CN" class="zh">浙江公共数据　2026 年 12 月 7 日快照</span><span lang="en" class="en">Zhejiang open data　7 Dec 2026</span></span></div>
+ <div class="front">
+  <div class="lead-story">
+   <p id="case-label"></p>
+   <h1 id="case-title"></h1>
+   <p id="case-intro"></p>
+   <nav class="edition-links">
+    <a class="cta primary" href="../?layout=editorial"><span lang="zh-CN" class="zh">读数字报</span><span lang="en" class="en">Read the edition</span> ↗</a>
+    <a href="../?layout=editorial&amp;theme=paper"><span lang="zh-CN" class="zh">纸面版</span><span lang="en" class="en">Print view</span></a>
+    <a href="../?screen=1"><span lang="zh-CN" class="zh">大屏回放</span><span lang="en" class="en">Screen view</span></a>
+   </nav>
+  </div>
+  <div class="compare-box">
+   <div class="chart-label"><h2><span lang="zh-CN" class="zh">规上工业亩均增加值</span><span lang="en" class="en">Industrial value added per mu</span></h2><span><span lang="zh-CN" class="zh">万元 / 亩</span><span lang="en" class="en">10,000 CNY / mu</span></span></div>
+   <div class="bars" id="pair-chart"></div>
+   <div class="basis"><b id="verdict" aria-live="polite"></b><span id="rationale"></span></div>
+   <details id="math"><summary><span lang="zh-CN" class="zh">看计算与取数位置</span><span lang="en" class="en">Check the arithmetic and sources</span></summary>
+    <p id="calculation"></p>
+    <a href="https://github.com/yuxuan6426/threshold-cockpit/blob/main/data/cockpit-view.json#L129" id="source-point"><span lang="zh-CN" class="zh">核对公开数据</span><span lang="en" class="en">Inspect the record</span> ↗</a>
+   </details>
+   <div class="citeline"><button class="textlink" id="quote-case"><span lang="zh-CN" class="zh">复制带口径的引用</span><span lang="en" class="en">Copy with context</span></button><button class="textlink" id="pair-prompt" data-prompt="wenzhou"><span lang="zh-CN" class="zh">复制复核提示词</span><span lang="en" class="en">Copy AI prompt</span></button><a href="../reports/manufacturing/#sec-workbench"><span lang="zh-CN" class="zh">试算每亩产出</span><span lang="en" class="en">Try the calculator</span> ↗</a></div>
+  </div>
+  <div class="case-switch" role="group" data-label="换一组数据核对|Choose a comparison">
+   <button data-case="wenzhou"><b>01</b><span lang="zh-CN" class="zh">温州同期</span><span lang="en" class="en">Wenzhou</span></button>
+   <button data-case="cities"><b>02</b><span lang="zh-CN" class="zh">跨城排位</span><span lang="en" class="en">Two cities</span></button>
+   <button data-case="jinhua"><b>03</b><span lang="zh-CN" class="zh">金华累计</span><span lang="en" class="en">Jinhua</span></button>
+   <button data-case="jiaxing"><b>04</b><span lang="zh-CN" class="zh">嘉兴缺数</span><span lang="en" class="en">Jiaxing</span></button>
+  </div>
+ </div>
+ <p class="source-line"><span lang="zh-CN" class="zh">图源　温州、湖州、金华、嘉兴的省回流数据。切换城市和期间，看看哪些数字可以直接比较。</span><span lang="en" class="en">Source　Industrial records from four Zhejiang cities. Choose an example to check which terms of comparison change.</span></p>
+</section>
+<section class="scope-band" id="scope">
+ <div class="shell breath">
+  <div class="end-title"><div><span class="eyebrow"><span lang="zh-CN" class="zh">读数方法　01　看统计范围</span><span lang="en" class="en">Reading note　01　Check the base</span></span>
+   <h2><span lang="zh-CN" class="zh">说一张表“完整”，分母用哪个？</span><span lang="en" class="en">Complete tables, out of how many?</span></h2></div>
+   <p><span lang="zh-CN" class="zh">平台一次预览最多返回 5 行。目录告诉你有多少表能一次读完，逐表抽检回答的是另一个问题。试着把下面两种口径换一换。</span><span lang="en" class="en">The source preview provides up to five rows. The catalogue and a selected sample answer different questions. See what changes when you switch the denominator.</span></p>
+  </div>
+  <div class="counts">
+   <div class="count-options" role="group" data-label="切换统计范围|Choose a population">
+    <button data-group="catalog"><b><span lang="zh-CN" class="zh">全库有效开放表</span><span lang="en" class="en">Open tables</span></b><span>457 / 19,956</span></button>
+    <button data-group="sample"><b><span lang="zh-CN" class="zh">逐表抽检</span><span lang="en" class="en">Sample</span></b><span>74 / 578</span></button>
+   </div>
+   <div class="count-panel">
+    <h3 id="measure-title"></h3>
+    <p class="count-value" id="measure-value" aria-live="polite"></p>
+    <div class="ruler" aria-hidden="true"><i id="measure-bar"></i></div>
+    <p id="measure-explain"></p>
+    <div class="citeline"><button class="textlink" id="copy-base"><span lang="zh-CN" class="zh">复制分子与分母</span><span lang="en" class="en">Copy both counts</span></button><a href="../reports/audit/#sec-results"><span lang="zh-CN" class="zh">读抽检方法</span><span lang="en" class="en">Read the audit</span> ↗</a></div>
+   </div>
+  </div>
+  <details class="count-notes"><summary><span lang="zh-CN" class="zh">578 张抽检表里，能直接读到数值的有多少？</span><span lang="en" class="en">How many of the 578 sampled tables have readable figures?</span></summary>
+    <div id="breakdown"></div>
+    <p><span lang="zh-CN" class="zh">能读到数字和拿到整张表是两个判断。仅凭这份汇总，无法判断 74 张完整表中有多少张也属于明文组。</span><span lang="en" class="en">Readable figures and complete tables measure different things. The summary does not specify how many of the 74 complete tables also have unmasked figures.</span></p>
+  </details>
+ </div>
+</section>
+
+<section class="shell breath" id="map">
+ <div class="end-title">
+  <div><span class="eyebrow"><span lang="zh-CN" class="zh">读数方法　02　找本地证据</span><span lang="en" class="en">Reading note　02　Follow a region</span></span><h2><span lang="zh-CN" class="zh">你所在的城市，能查到什么？</span><span lang="en" class="en">What can you check locally?</span></h2></div>
+  <p><span lang="zh-CN" class="zh">从省本级和 11 个城市中选一个，看目录规模、哪些表可一次取完，再去查该地的原始问答。省本级单列，不重复计算各市。</span><span lang="en" class="en">Choose a city to see the catalogue, sampling and original Q&amp;A. The province-level entry is a separate source, not the sum of the cities.</span></p>
+ </div>
+ <div class="region-layout">
+  <div id="choose-region" role="group" data-label="浙江省本级及 11 市|Province-level records and 11 cities"></div>
+  <article class="folio">
+   <div class="chart-label"><h3 id="place" aria-live="polite"></h3><span id="issue-date"></span></div>
+   <dl class="profile" id="profile"></dl>
+   <div class="citeline"><button id="copy-place" class="textlink"><span lang="zh-CN" class="zh">复制地区记录</span><span lang="en" class="en">Copy region data</span></button><a id="place-question" href="#desk"><span lang="zh-CN" class="zh">看这里的问答</span><span lang="en" class="en">See this region’s card</span> ↓</a></div>
+  </article>
+ </div>
+</section>
+<section id="desk" class="shell breath">
+ <div class="end-title">
+  <div><span class="eyebrow"><span lang="zh-CN" class="zh">本期问数台　25 个问题</span><span lang="en" class="en">In this edition　25 questions</span></span><h2><span lang="zh-CN" class="zh">拿一个问题，找到出处和专题</span><span lang="en" class="en">Follow a question to its sources</span></h2></div>
+  <p><span lang="zh-CN" class="zh">题目、引用材料与原刊答案逐张对应。可按地区或关键词筛选，先看数据出处再展开答案。</span><span lang="en" class="en">Search by place or subject. Each card links to the sources used in the original Chinese report. Expand it to read the answer as published.</span></p>
+ </div>
+ <div class="desk-grid">
+  <div class="ask-rail">
+   <label for="filter-questions"><span lang="zh-CN" class="zh">按地区、行业或指标找问题</span><span lang="en" class="en">Find a place, industry or measure</span></label>
+   <div class="searchline"><input id="filter-questions" type="search" autocomplete="off" maxlength="80"><button id="clear-filter"><span lang="zh-CN" class="zh">清空</span><span lang="en" class="en">Clear</span></button></div>
+   <div class="press-row"><button data-sample="q-topic-robots"><span lang="zh-CN" class="zh">机器人</span><span lang="en" class="en">Robots</span></button><button data-sample="q-topic-keqiao"><span lang="zh-CN" class="zh">面料</span><span lang="en" class="en">Fabric</span></button><button data-sample="q-topic-park-far"><span lang="zh-CN" class="zh">园区</span><span lang="en" class="en">Parks</span></button></div>
+   <output id="question-n" aria-live="polite"></output>
+   <div id="press-questions"></div>
+  </div>
+  <div class="clipping" id="clipping">
+   <div class="chart-label"><span id="journal-section"></span><span id="card-id"></span></div>
+   <h3 id="question-title" aria-live="polite"></h3>
+   <p id="card-question" lang="zh-CN"></p>
+   <details id="show-sources"><summary><span lang="zh-CN" class="zh">核对本题的材料</span><span lang="en" class="en">Check the cited material</span></summary><ul id="materials" lang="zh-CN"></ul></details>
+   <details id="show-answer"><summary><span lang="zh-CN" class="zh">读原刊答案</span><span lang="en" class="en">Read the original in Chinese</span></summary><p id="answer-text" lang="zh-CN"></p></details>
+   <div class="citeline"><a id="open-card" href="../"><span lang="zh-CN" class="zh">在数字报里读</span><span lang="en" class="en">Open in newspaper</span> ↗</a><a id="open-study" href="../"><span lang="zh-CN" class="zh">对应专题</span><span lang="en" class="en">Source report</span> ↗</a></div>
+   <code id="fetch-command"></code>
+   <button id="copy-command" class="textlink"><span lang="zh-CN" class="zh">复制离线命令</span><span lang="en" class="en">Copy local command</span></button>
+  </div>
+  <p id="question-none" hidden></p>
+ </div>
+</section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/threshold-cockpit">README</a></p></noscript>
+</body></html>
