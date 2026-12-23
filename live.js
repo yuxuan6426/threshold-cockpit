@@ -6,6 +6,7 @@
   var root = document.body.getAttribute("data-root") || "./";
   var params = new URLSearchParams(window.location.search);
   var state = { apiBase: null, live: false, revision: "", manifest: null, channel: "checking", pollMs: 120000, nextRefreshAt: "", progress: "", es: null, pollTimer: 0 };
+  var pinned = document.body.getAttribute("data-static-edition");
   var listeners = [];
   var pulseListeners = [];
   var toastTimer = 0;
@@ -39,6 +40,7 @@
     return d.toLocaleString("zh-CN", { hour12: false });
   }
   function channelLabel() {
+    if (state.channel === "snapshot") return "本期快照";
     if (state.channel === "sse") return "实时推送（SSE）";
     if (state.channel === "polling") return "轮询（每 " + Math.round(state.pollMs / 1000) + " 秒）";
     return "检测中";
@@ -57,7 +59,7 @@
     var chip = $("fx-chip");
     if (chip) {
       var home = document.body.dataset.page === 'home';
-      chip.innerHTML = (home ? '基准 <b>' : '数据基准 <b>') + esc(snap.date || '—') + '</b> · ' + (home ? '态势已同步' : '全省 12 节点同步');
+      chip.innerHTML = (home ? '基准 <b>' : '数据基准 <b>') + esc(snap.date || '—') + '</b> · ' + (pinned || m.static_only ? '本期快照' : '版本已核对');
     }
     document.documentElement.setAttribute('data-revision', m.revision || '');
     var hist = $("fx-history");
@@ -83,7 +85,7 @@
 
   async function loadManifest(apply) {
     var m = await fetchJson(manifestUrl());
-    if (!m) return null;
+    if (!m || (pinned && m.revision !== pinned)) return null;
     var prev = state.revision;
     state.manifest = m;
     state.revision = m.revision || "";
@@ -220,6 +222,17 @@
     var poll = parseInt(params.get("poll") || "", 10);
     if (poll > 0) state.pollMs = Math.max(2, poll) * 1000;
     bindRefresh();
+    if (pinned) {
+      state.channel = "snapshot";
+      state.revision = pinned;
+      document.documentElement.setAttribute("data-revision", pinned);
+      setText("gateway-status", "本期问答");
+      if ($("gateway-status")) $("gateway-status").dataset.mode = "static";
+      setText("ask-mode-hint", "本页查找已收录的问题。输入内容留在浏览器内。");
+      var loaded = await loadManifest(false);
+      if (!loaded) setText("fx-channel", "使用随页附带的版本");
+      return null;
+    }
     await loadManifest(false);
     var info = await detectGateway();
     if (state.apiBase) startSse(); else startPolling();

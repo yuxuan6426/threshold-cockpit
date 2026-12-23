@@ -145,42 +145,30 @@
   }
 
   /* ---------- funnel ---------- */
+  // The catalogue and the inspection sample are different populations.
   function renderFunnel(stage, rows) {
-    var width = 560, rowH = 38, height = rows.length * rowH + 14;
-    var maxCount = rows[0].count;
-    var s = svgOpen(width, height, "目录阈值筛选漏斗");
-    var prevW = 0;
-    rows.forEach(function (f, idx) {
-      var y = 6 + idx * rowH;
-      var barW = Math.round(250 * (0.16 + 0.84 * Math.pow(f.count / maxCount, 0.36)));
-      var tone = idx === rows.length - 1 ? "accent" : (idx >= 3 ? "s2" : "s1");
-      var tip = "<strong>" + esc(f.stage) + "</strong><br>数量：" + Number(f.count).toLocaleString("en-US") + " 项<br>准则：" + esc(f.note);
-      s += '<g class="bar-row" data-tip="' + esc(tip) + '">';
-      s += '<text class="lbl' + (idx === rows.length - 1 ? " lead" : "") + '" x="195" y="' + (y + 22) + '" text-anchor="end">' + esc(f.stage) + "</text>";
-      s += '<rect class="bar ' + tone + '" x="205" y="' + (y + 6) + '" width="' + barW + '" height="22" rx="1" data-w="' + barW + '" data-from="' + (idx ? prevW : barW) + '"/>';
-      s += '<text class="val' + (idx === rows.length - 1 ? " accent-txt" : "") + '" x="' + (205 + barW + 8) + '" y="' + (y + 21) + '">' + Number(f.count).toLocaleString("en-US") + "</text>";
-      s += "</g>";
-      prevW = barW;
-    });
-    stage.innerHTML = s + "</svg>";
-    var groups = stage.querySelectorAll("g.bar-row");
-    startAnim(stage, function () {
-      var step = 90, dur = 460, total = dur + step * (rows.length - 1);
-      return T.tween(total, function (p) {
-        var t = p * total;
-        for (var k = 0; k < groups.length; k++) {
-          var e = T.easeOutCubic(T.clamp((t - k * step) / dur, 0, 1));
-          var rect = groups[k].querySelector("rect.bar");
-          var from = parseFloat(rect.getAttribute("data-from"));
-          var to = parseFloat(rect.getAttribute("data-w"));
-          var w = from + (to - from) * e;
-          rect.setAttribute("width", w.toFixed(2));
-          groups[k].querySelector("text.val").setAttribute("x", (205 + w + 8).toFixed(2));
-        }
+    var wrapper = document.createElement("div");
+    wrapper.className = "sample-groups";
+    function group(title, order) {
+      var section = document.createElement("section");
+      var label = document.createElement("h4");
+      label.textContent = title;
+      section.append(label);
+      order.forEach(function (row) {
+        if (!row) return;
+        var line = document.createElement("p");
+        var count = document.createElement("b");
+        count.textContent = row.count.toLocaleString("en-US");
+        var desc = document.createElement("span");
+        desc.textContent = row.stage;
+        line.append(desc, count);
+        section.append(line);
       });
-    });
-    T.bindTooltips(stage);
-    T.dataTable(stage, ["筛选层级", "数量", "准则"], rows.map(function (f) { return [f.stage, Number(f.count).toLocaleString("en-US"), f.note]; }));
+      wrapper.append(section);
+    }
+    group("目录 · 有效开放表中有多少能一次读完？", [rows[0], rows[1], rows[2], rows[5]]);
+    group("另看企业主题与抽检规模", [rows[3], rows[4]]);
+    stage.replaceChildren(wrapper);
   }
 
   /* ---------- region matrix ---------- */
@@ -263,6 +251,21 @@
     tender_windows: { study: "trade", run: function (c, stage) {
       bars(stage, c.tender_windows.map(function (r) { return { label: r.project.length > 12 ? r.project.slice(0, 11) + "…" : r.project, value: r.days, sub: r.city + "｜" + r.stage_metric + "：" + r.days + " 自然日", tone: r.days >= 21 ? "accent" : "s2" }; }), { unit: " 自然日", unitSuffix: " 日", leftPad: 162, ariaLabel: "嘉兴工程准备窗与金华政采定标窗对照" });
     } },
+    fabric_price_bands: { study: "trade", run: function (c, stage) {
+      stage.replaceChildren();
+      ["meter", "kg"].forEach(function (key) {
+        var item = c.fabric_price_bands[key];
+        var a = document.createElement("section");
+        a.className = "fabric-sample";
+        var unit = key === "meter" ? "元/米" : "元/公斤";
+        var title = document.createElement("h3");
+        title.textContent = unit + " · " + item.n + " 条";
+        var line = document.createElement("p");
+        line.textContent = "均价 " + item.avg.toFixed(2) + "，区间 " + item.min.toFixed(2) + " 至 " + item.max.toFixed(2);
+        a.append(title, line);
+        stage.append(a);
+      });
+    } },
     audit_funnel: { study: "audit", run: function (c, stage) { renderFunnel(stage, c.funnel); } },
     audit_regions: { study: "audit", run: function (c, stage) {
       bars(stage, c.regions.map(function (r) { return { label: r.region, value: r.open_valid_codes, sub: "总编码 " + r.total_codes + "｜企业核心表 " + r.enterprise_codes + "｜100%完备 " + r.complete_1_5_codes + " 张", tone: (r.region === "浙江省" || r.region === "杭州市") ? "s1" : "s2" }; }), { unit: " 张", leftPad: 76, ariaLabel: "浙江省本级与 11 地市有效无条件开放表分布" });
@@ -283,7 +286,7 @@
 
   function renderChartByKey(stage, key, dataRoot, opts) {
     if (!stage || !dataRoot) return;
-    var def = DEFS[key];
+    var def = Object.prototype.hasOwnProperty.call(DEFS, key) && DEFS[key];
     if (!def) return;
     var study = studiesOf(dataRoot)[def.study];
     if (!study || !study.charts) return;

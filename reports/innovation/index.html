@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../site.css">
 </head>
-<body data-page="report" data-study-id="innovation" data-root="../../">
+<body data-static-edition="def69c0d21ed" data-page="report" data-study-id="innovation" data-root="../../">
 <a class="skip" href="#article-content">跳到正文内容</a>
 
 <div class="shell">
@@ -20,13 +20,14 @@
     </a>
     <nav aria-label="报告快速切换" class="nav-links" style="font-size:0.85rem">
       <a href="../../">← 返回头版</a>
+      <a href="../../guide/">读数指南 ↗</a>
       <a href="../manufacturing/" >智造亩均</a>
       <a href="../innovation/" aria-current="page">专精特新</a>
       <a href="../trade/" >商贸出海</a>
       <a href="../audit/" >全景审计</a>
     </nav>
     <div class="sb-right">
-      <span class="fx-chip num" id="fx-chip" title="数据基准">数据基准 <b>2026-12-07</b> · 全省 12 节点同步</span>
+      <span class="fx-chip num" id="fx-chip" title="数据基准">数据基准 <b>2026-12-07</b> · 本期快照</span>
       <button type="button" class="sb-toggle" id="theme-toggle">切换纸面版</button>
     </div>
   </header>
@@ -91,7 +92,7 @@
       <section id="sec-results">
         <h2>图文实证与横向对标</h2>
         <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1rem">
-          宽屏采用 *Science* / *Nature* 论文级左文右图锚定并排，每项统计判断均与右侧矢量图表及权威机构出处逐一对应。
+          金额看亿元，占比看百分数。园区星级反映认定情况，A 至 D 档记录年度绩效。
         </p>
         <div class="scrolly-pair"><div class="scrolly-text"><h3>图 1 · 宁波制造强县规上工业研发投入横截面</h3><p>基于宁波市统计局同口径县域统计（宁波市统计局 · 县域规上研发库，期别 202104），慈溪市（26.51 亿元，同比 +51.6%）与余姚市（23.60 亿元，+64.4%）规上工业研发费用遥遥领先，两强合计占五县市区总量的 73.5%。</p><p>宁海县（8.51 亿元，+34.4%）、奉化区（5.33 亿元，+47.9%）、象山县（4.25 亿元，+36.5%）同样维持 30% 以上高增长，显示县域规上制造企业正普遍加码研发账目归集。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">宁波五县市区规上工业研发费用与同比增速</div><div class="svg-stage stage-report" data-report-chart="ningbo_rd"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">宁波市统计局 · 县域规上研发库</span></span></div></div></div>
 <div class="scrolly-pair"><div class="scrolly-text"><h3>图 2 · 衢州县域规上研发强度与 2.0% 基准线对照</h3><p>联立衢州市科技局研发占营收比（衢州市科技局 · 县域研发强度库）、高新投资增速（衢州市科技局 · 高新投资增速库）与高新增加值（衢州市科技局 · 高新增加值库）三张表可见：常山县（3.10%）与开化县（2.99%）规上工业研发强度突破 3% 关口，反超主城柯城区（2.07%）。</p><p>与此同时，开化县与衢江区高新技术产业投资增速分别高达 +125.8% 与 +83.8%，全市单年认定省科技型中小企业达 894 家（柯城 235 家、衢江 228 家），山区县在细分材料与装备赛道形成高强度创新集聚。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">衢州市各县市区规上工业研发费用占营收比（%）</div><div class="svg-stage stage-report" data-report-chart="quzhou_rd"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">衢州市科技局 · 县域研发强度库 · 衢州市科技局 · 高新投资增速库 · 衢州市科技局 · 省科技型中小企业库</span></span></div></div></div>
@@ -101,7 +102,7 @@
       <section id="sec-workbench">
         <h2>企业参数对标与交互筛查器</h2>
         <div class="tool-panel" id="study-tool-panel">
-          <h3>专精特新研发强度自检 & 小微企业园档次筛查器</h3><p style="font-size:0.86rem;color:var(--text-2)">核算企业研发占营收比重是否跨过县域规上基准，并按绩效档次筛选已核验的小微企业园样本：</p><div class="tool-controls"><label class="field-group">年度营业收入（万元）<input id="inp-rev-wan" type="number" step="50" value="5000"></label><label class="field-group">年度研发费用（万元）<input id="inp-rd-wan" type="number" step="5" value="165"></label><label class="field-group">园区绩效档次筛选<select id="inp-park-filter"><option value="all">全部已核验园区</option><option value="high">仅看高星 / A档标杆园区</option><option value="warn">仅看 C档 / D档预警园区</option></select></label><button type="button" class="btn-primary" id="inn-calc-btn">执行对标筛查</button></div><div class="tool-output num" id="inn-calc-out"></div>
+          <h3>算研发占比，按年度绩效或星级看园区</h3><p>用同一会计年度的研发费用除以营业收入。下方另列本期园区样本，筛选时请区分星级认定和年度绩效。</p><div class="tool-controls"><label class="field-group">年度营业收入（万元）<input id="inp-rev-wan" type="number" inputmode="decimal" step="any" min="0" required value="5000"></label><label class="field-group">年度研发费用（万元）<input id="inp-rd-wan" type="number" inputmode="decimal" step="any" min="0" required value="165"></label><label class="field-group">园区样本<select id="inp-park-filter"><option value="all">全部已核验园区</option><option value="high">绩效 A 档</option><option value="b">绩效 B 档</option><option value="warn">绩效 C 或 D 档</option><option value="stars">有星级记录</option></select></label><button type="button" class="btn-primary" id="inn-calc-btn">重新计算</button></div><div class="tool-output num" role="status" id="inn-calc-out"></div>
         </div>
       </section>
 

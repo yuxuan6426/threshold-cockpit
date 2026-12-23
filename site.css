@@ -765,3 +765,104 @@ html[data-layout="editorial"] .agenda-strip { display: none; }
 #zhejiang-trade-risk { margin-block: 1rem; padding: 1rem; border-left: 3px solid var(--accent); background: var(--bg-2); }
 #zhejiang-trade-risk .table-scroll { max-width: 100%; overflow-x: auto; }
 #zhejiang-trade-risk .data-table { min-width: 42rem; }
+
+/* Public edition. Keep headings, navigation and evidence readable at phone widths. */
+[hidden]{display:none!important}
+:root{scroll-padding-top:66px}
+[data-theme="cockpit"]{--k-accent:#ff797c;--on-accent:#230911;--k-jade:#37cc9a;--k-gold:#ffc168}
+[data-theme="cockpit"] .btn-primary,[data-theme="cockpit"] .chart-tab[aria-selected="true"]{color:var(--on-accent)}
+.nav-links .reader-guide{color:var(--cyan);font-weight:750}
+.masthead-creed{line-height:1.8}
+#ask-drawer{outline-offset:4px}
+#ask-drawer:focus:not(:focus-visible){outline:none}
+#ask-drawer .figure-card:has(.fabric-sample) .svg-stage{min-height:0!important}
+#ask-drawer .ask-drawer-grid:has(.figure-card[hidden]){grid-template-columns:minmax(0,1fr)}
+#ask-drawer .ask-answer{max-width:48em;font-size:1.05rem}
+#ask-drawer .figure-card,.ask-drawer-grid>div{min-width:0}
+#ask-res-mode{overflow-wrap:anywhere}
+#ask-input{font-size:1rem}
+.figure-sub{line-height:1.65}
+.sample-groups{display:grid;gap:1.1rem;font-family:var(--font-sans)}
+.sample-groups h4{font-size:.95rem;color:var(--cyan);margin:0 0 .56rem;line-height:1.52}
+.sample-groups p,.region-results li{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;border-top:1px solid var(--line);padding:.45rem 0;margin:0;font-size:.92rem}
+.sample-groups b{font-size:1.06rem;color:var(--text-0);font-variant-numeric:tabular-nums}
+.fabric-sample{padding-block:1rem;border-top:1px solid var(--line)}
+.fabric-sample h3,.fabric-sample p{font-family:var(--font-sans);font-size:1rem;line-height:1.7}
+.fabric-sample h3{color:var(--cyan)}
+.field-group{min-width:0;font-size:.91rem;max-width:100%;gap:.4rem}
+.field-group input,.field-group select{min-width:0;max-width:100%;width:100%;font-size:1rem;min-height:44px}
+.tool-output{font-size:1rem;line-height:1.8;overflow-wrap:anywhere}
+.tool-output p+p,.park-results,.region-results{margin-top:.75rem}
+.tool-output[data-invalid]{border-color:var(--accent)}
+.park-results,.region-results{list-style:none;padding:0}
+.park-results li{border-top:1px solid var(--line);padding:.55rem 0}
+.region-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:0 1.6rem}
+.audit-note{border-left:3px solid var(--cyan);padding:.2rem 1rem;margin-block:1.35rem;line-height:1.8}
+@media(max-width:1040px){
+ .nav-tag{display:none}
+ .section-nav-inner{overflow-x:visible;padding-block:0}
+ .section-nav .nav-links{flex-wrap:wrap;white-space:normal;gap:0 1rem}
+ .section-nav .nav-links a{display:flex;align-items:center;min-height:44px}
+ .section-nav{position:relative;backdrop-filter:none}
+ :root{scroll-padding-top:14px}
+}
+@media(max-width:720px){
+ .section-nav-inner{display:block}
+ .section-nav .nav-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .section-nav .nav-links a{font-size:clamp(.83rem,3.8vw,.96rem);justify-content:center}
+ .section-nav .nav-links li:nth-child(n+5){border-top:1px solid var(--line)}
+ .article-topbar .nav-links{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .5rem}
+ .article-topbar .nav-links a{display:flex;align-items:center;min-height:42px;justify-content:center}
+ .article-topbar .sb-right{width:100%;justify-content:space-between}
+ .statusbar-inner{padding-block:.67rem}
+ .statusbar-inner .sb-right{gap:8px}
+ .sb-toggle,.ask-chip,.seg button,.filter-pills button,.chart-tab{min-height:42px}
+ .sb-toggle{padding-inline:.55rem}
+ .masthead-creed{font-size:.95rem}
+ .field-group{width:100%}
+ .tool-panel{padding-inline:.85rem}
+ .wing-lead .finding-list,.figure-sub,.ask-hint,.pulse-card,.ask-chip,.study-summary{font-size:.94rem}
+ .wing-lead .finding-list li{line-height:1.75}
+ #ask-drawer{padding-inline:.85rem}
+ .article-body p{line-height:1.8}
+ #zhejiang-trade-risk a{overflow-wrap:anywhere}
+}
+@media(max-width:372px){
+ .article-topbar .nav-links a{font-size:.8rem}
+ .fx-chip{font-size:.72rem}
+ .wing-lead .kpi-grid{grid-template-columns:minmax(0,1fr)}
+ .tool-output{padding-inline:.65rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #ticker-track:has([inert]){animation:none}
+ #ticker-track [inert]{display:none}
+ .ticker-window{overflow-x:auto}
+}
+
+.park-results strong,.park-results span{display:block;max-width:100%}
+.park-results span{color:var(--text-1);font-size:.91rem}
+.park-results li{overflow-wrap:anywhere;word-break:break-word}
+[data-theme="cockpit"] .sb-toggle[aria-pressed=true]{color:var(--on-accent)}
+@media(max-width:720px){
+ .masthead-brand{column-gap:.8rem}
+ .statusbar-inner{display:grid;grid-template-columns:1fr;gap:.5rem}
+ .statusbar .sb-left{justify-content:space-between}
+ .statusbar .sb-right{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .statusbar .sb-right .fx-chip,.statusbar .sb-right .status-badge,.statusbar .sb-left .sb-sep{display:none}
+ .statusbar .sb-toggle{padding-inline:.15rem;font-size:.82rem}
+ .statusbar time::before{content:"数据快照　"}
+ .sample-groups p{font-size:.92rem}
+ #zhejiang-trade-risk .data-table{min-width:0}
+ #zhejiang-trade-risk .data-table,#zhejiang-trade-risk tbody,#zhejiang-trade-risk tr{display:block}
+ #zhejiang-trade-risk thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #zhejiang-trade-risk td{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.6rem;font-size:.92rem;padding:.52rem .1rem;border:0}
+ #zhejiang-trade-risk td::before{content:attr(data-field);font-size:.85rem;color:var(--text-2);display:block}
+ #zhejiang-trade-risk tr{padding:.5rem 0;border-top:1px solid var(--line-strong)}
+ #zhejiang-trade-risk td:first-child{font-size:1.1rem;font-weight:700;align-items:baseline}
+}
+@media(max-width:372px){
+ .masthead-zh{font-size:2rem}
+ .masthead-brand{column-gap:.62rem}
+ .masthead-en{font-size:.88rem}
+ .masthead-sub{font-size:.77rem}
+}

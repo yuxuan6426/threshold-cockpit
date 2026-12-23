@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="全量扫描 23,897 条原始目录记录并对 578 张高价值企业表执行字段级压力测试，建立防止 AI 在 5 行预览切片上编造结论的门控标准。">
-  <title>两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与四大实测陷阱｜阈值 THE THRESHOLD</title>
+  <title>两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与五类实测陷阱｜阈值 THE THRESHOLD</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../site.css">
 </head>
-<body data-page="report" data-study-id="audit" data-root="../../">
+<body data-static-edition="def69c0d21ed" data-page="report" data-study-id="audit" data-root="../../">
 <a class="skip" href="#article-content">跳到正文内容</a>
 
 <div class="shell">
@@ -20,13 +20,14 @@
     </a>
     <nav aria-label="报告快速切换" class="nav-links" style="font-size:0.85rem">
       <a href="../../">← 返回头版</a>
+      <a href="../../guide/">读数指南 ↗</a>
       <a href="../manufacturing/" >智造亩均</a>
       <a href="../innovation/" >专精特新</a>
       <a href="../trade/" >商贸出海</a>
       <a href="../audit/" aria-current="page">全景审计</a>
     </nav>
     <div class="sb-right">
-      <span class="fx-chip num" id="fx-chip" title="数据基准">数据基准 <b>2026-12-07</b> · 全省 12 节点同步</span>
+      <span class="fx-chip num" id="fx-chip" title="数据基准">数据基准 <b>2026-12-07</b> · 本期快照</span>
       <button type="button" class="sb-toggle" id="theme-toggle">切换纸面版</button>
     </div>
   </header>
@@ -37,7 +38,7 @@
       <span class="tier-badge">T0 零抽样偏差母体普查（N = 23,476）</span>
       <span class="nav-tag">2026-12-07</span>
     </div>
-    <h1>两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与四大实测陷阱</h1>
+    <h1>两万张开放表的真实可用率：浙江 23,476 项公共数据资源的阈值漏斗与五类实测陷阱</h1>
     <p class="article-subtitle">全量扫描 23,897 条原始目录记录并对 578 张高价值企业表执行字段级压力测试，建立防止 AI 在 5 行预览切片上编造结论的门控标准。</p>
   </div>
 
@@ -83,24 +84,25 @@
         </div>
         <div class="prose">
           <p>「表多但切片浅」是核心结构特征：19,956 张有效无条件开放表中，声明行数 ≥ 500 行的达 7,052 张（占 35.3%），而接口单次仅返回 5 行预览；100% 完备无截断表仅 457 张。若不区分母体完备度，任何单表均值或趋势外推都会产生严重幸存者偏差。</p>
-<p>四大实测数据陷阱必须前置机审拦截：① 星号数值脱敏（如嘉兴亩均表标为无条件开放，但核心指标返回 `6**6`）；② 表名与主体错位（如绍兴进出口分月表内嵌浙江省本级代码及掩码字符）；③ 空壳与全「无」占位（如丽水外贸月度表与宁波两化融合试点表）；④ 符号与时间元数据漂移（如宁波海关累计值出现负号、衢江社零简介年份与明细相差 5 年）。</p>
-<p>横向跨表联立与外部官方源补证是破局路径：围绕同一省级回流标准（如多市亩均表、多区县统计局月度同构表）横向拼合，辅以公共资源交易网等权威原件核验，可在受限接口下构建具备完整统计效力的企业决策研究。</p>
+<p>抽检记录列出五类问题。数字可能被星号遮盖，表名中的地区也可能与记录主体不符。有的表只返回空值或“无”。另外要核对累计数的正负号，以及简介年份和明细年份。原刊摘要将符号和年份合并为一组，这里按明细分列。</p>
+<p>例如，两个地区的月度表即便列名相同，也要核对单位和累计期间。接口只返回部分记录时，先找原件印证，再决定是否适合比较。</p>
         </div>
       </section>
 
       <section id="sec-results">
+        <p class="audit-note">全库 19,956 张有效开放表里，457 张可一次完整读取。另行抽检的 578 张表中，74 张完整。两项统计的分母不同。<a href="../../guide/#scope">并排查看统计口径 →</a></p>
         <h2>图文实证与横向对标</h2>
         <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:1rem">
-          宽屏采用 *Science* / *Nature* 论文级左文右图锚定并排，每项统计判断均与右侧矢量图表及权威机构出处逐一对应。
+          先核对每个数字的统计范围。目录中的资源、企业主题表和抽检明细各有自己的计数方式。
         </p>
-        <div class="scrolly-pair"><div class="scrolly-text"><h3>图 1 · 23,897 行目录到 100% 完备母体表的六级阈值漏斗</h3><p>对本机全量目录（浙江省数据开放平台 · 全景目录库，23,897 行）执行确定性去重与冲突检测后，共识别 23,476 个唯一 sourceCode；其中受限开放 3,421 张、开放属性冲突 56 个，剔除后得到 19,956 张无冲突且有记录的无条件开放表（其余为无记录或空目录表）。</p><p>然而在 5 行预览接口约束下，声明总行数 ≤ 5 行的 100% 完备母体表仅 457 张（占 2.29%），而 500 行以上大表多达 7,052 张。本刊通过对 578 张企业核心表逐列体检，构建了跨表横向联立与官方原件补证的方法论。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">浙江开放数据全量目录六级证据筛选漏斗</div><div class="svg-stage stage-report" data-report-chart="audit_funnel"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">data/hzdata/catalog/浙江省数据开放平台 · 全景目录库 · catalog_audit.json</span></span></div></div></div>
+        <div class="scrolly-pair"><div class="scrolly-text"><h3>图 1 · 目录统计与抽检样本</h3><p>对本机全量目录（浙江省数据开放平台 · 全景目录库，23,897 行）执行确定性去重与冲突检测后，共识别 23,476 个唯一 sourceCode；其中受限开放 3,421 张、开放属性冲突 56 个，剔除后得到 19,956 张无冲突且有记录的无条件开放表（其余为无记录或空目录表）。</p><p>然而在 5 行预览接口约束下，声明总行数 ≤ 5 行的 100% 完备母体表仅 457 张（占 2.29%），而 500 行以上大表多达 7,052 张。本刊通过对 578 张企业核心表逐列体检，构建了跨表横向联立与官方原件补证的方法论。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">目录范围与抽检范围</div><div class="svg-stage stage-report" data-report-chart="audit_funnel"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">data/hzdata/catalog/浙江省数据开放平台 · 全景目录库 · catalog_audit.json</span></span></div></div></div>
 <div class="scrolly-pair"><div class="scrolly-text"><h3>图 2 · 浙江省本级与 11 设区市开放资源与企业表供给分布</h3><p>按行政归属拆解 19,956 张有效无条件开放表：杭州市（3,680 张）居首，金华市（2,272）、宁波市（2,066）、温州市（1,985）紧随其后；省本级 837 张（有效开放率 19.7%）。</p><p>在企业经营核心表簇（制造、科创、外贸、园区、招采）密度上，金华市、杭州市、宁波市 提供了最丰富的区县级平行统计表，使跨区县同口径拼表成为突破单表 5 行限制的最优路径。</p></div><div class="figure-card panel"><div class="figure-kicker">实证矢量图</div><div class="figure-title">省级与 11 地市有效无条件开放表规模对比</div><div class="svg-stage stage-report" data-report-chart="audit_regions"></div><div class="figure-caption"><span>悬停查看精确读数</span><span>数据出处：<span class="agency-chip">data/hzdata/journal/audit_regions.csv</span></span></div></div></div>
       </section>
 
       <section id="sec-workbench">
-        <h2>企业参数对标与交互筛查器</h2>
+        <h2>按指标查看 12 个地区</h2>
         <div class="tool-panel" id="study-tool-panel">
-          <h3>浙江省本级及 11 地市开放数据可用性排序器</h3><p style="font-size:0.86rem;color:var(--text-2)">切换指标查看各设区市在有效无条件开放表、企业核心表与 100% 完备母体表上的供给排名：</p><div class="tool-controls"><label class="field-group">排序维度<select id="aud-sort-select"><option value="open_valid_codes">按无冲突有效开放表总量（张）</option><option value="enterprise_codes">按企业经营核心开放表量（张）</option><option value="complete_1_5_codes">按 100% 完备母体表数量（张）</option><option value="open_valid_pct">按有效无条件开放率（%）</option></select></label></div><div class="tool-output num" id="aud-calc-out"></div>
+          <h3>浙江省本级及 11 地市开放数据可用性排序器</h3><p style="font-size:0.86rem;color:var(--text-2)">切换指标查看各设区市在有效无条件开放表、企业核心表与 100% 完备母体表上的供给排名：</p><div class="tool-controls"><label class="field-group">排序维度<select id="aud-sort-select"><option value="open_valid_codes">按无冲突有效开放表总量（张）</option><option value="enterprise_codes">按企业经营核心开放表量（张）</option><option value="complete_1_5_codes">按 100% 完备母体表数量（张）</option><option value="open_valid_pct">按有效无条件开放率（%）</option></select></label></div><div class="tool-output num" role="status" id="aud-calc-out"></div>
         </div>
       </section>
 

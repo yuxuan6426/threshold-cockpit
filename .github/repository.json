@@ -1,0 +1,22 @@
+{
+  "repository": "yuxuan6426/threshold-cockpit",
+  "homepage": "https://yuxuan6426.github.io/threshold-cockpit/",
+  "description": "《阈值》浙江公共数据数字报。查 4 篇专题、12 个地区和 25 组问答，复算亩均变化、区分统计口径，按地区与来源引用。含大屏和纸面版。",
+  "topics": [
+    "agent-skills",
+    "cleanroom",
+    "data-journalism",
+    "github-pages",
+    "threshold",
+    "zhejiang-open-data",
+    "open-data",
+    "data-visualization",
+    "data-quality",
+    "statistical-literacy",
+    "static-site",
+    "zhejiang",
+    "javascript",
+    "offline-first",
+    "agent-friendly"
+  ]
+}

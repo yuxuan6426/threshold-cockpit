@@ -52,7 +52,10 @@
   function applyLayout(layout, persist) {
     var isScreen = layout === "cockpit-screen";
     html.setAttribute("data-layout", isScreen ? "cockpit-screen" : "editorial");
-    if (persist) T.store.set("threshold-layout-v1", isScreen ? "cockpit-screen" : "editorial");
+    if (persist) {
+      T.store.set("threshold-layout-v1", isScreen ? "cockpit-screen" : "editorial");
+      html.setAttribute("data-screen", "off");
+    }
     if (layoutBtn) {
       layoutBtn.setAttribute("aria-pressed", String(isScreen));
       layoutBtn.textContent = isScreen ? "返回数字报版面" : "切换大屏态势";
@@ -60,7 +63,7 @@
   }
   var isScreenParam = params.get("screen") === "1" || params.get("layout") === "screen";
   var savedLayout = T.store.get("threshold-layout-v1");
-  var baseLayout = isScreenParam ? "cockpit-screen" : (savedLayout === "cockpit-screen" ? "cockpit-screen" : "editorial");
+  var baseLayout = isScreenParam ? "cockpit-screen" : (params.get("layout") === "editorial" ? "editorial" : (savedLayout === "cockpit-screen" ? "cockpit-screen" : "editorial"));
   html.setAttribute("data-screen", params.get("screen") === "1" ? "on" : "off");
   applyTheme(baseTheme, false);
   applyLayout(baseLayout, false);
@@ -90,9 +93,9 @@
     var heroKey = "mujun_comparison";
     var carouselPaused = false;
     var HERO_META = {
-      mujun_comparison: { title: "浙江四市规上工业亩均增加值跨期实证对标", sub: "万元/亩｜同源省回流账本，排除掩码表", digest: "当前主图基准：温州 2023Q3 亩均增加值 160.3 万元/亩（+55.6%）· 湖州 2024 亩均税收 37.0 万元/亩", sources: ["温州市经信局", "湖州市经信局", "金华市经信局", "绍兴市经信局"] },
+      mujun_comparison: { title: "浙江四市规上工业亩均增加值", sub: "万元/亩 · 各地年份、累计月份不同，读图时请核对期间", digest: "当前主图基准：温州 2023Q3 亩均增加值 160.3 万元/亩（+55.6%）· 湖州 2024 亩均税收 37.0 万元/亩", sources: ["温州市经信局", "湖州市经信局", "金华市经信局", "绍兴市经信局"] },
       jiaxing_2025: { title: "嘉兴工业用电量与规上工业利润", sub: "累计利润（亿元）与累计工业用电（亿千瓦时）｜独立双轴", digest: "当前主图基准：嘉兴 2025 年 9 月累计利润 513.46 亿元 · 工业用电占比由 76.3% 回落至 73.6%", sources: ["嘉兴市统计局 · 工业经济库"] },
-      wenzhou_robots: { title: "温州市新增工业机器人台数全量序列", sub: "单位：台｜实得年度序列，不外推缺失年份", digest: "当前主图基准：温州五年累计新增工业机器人 9,840 台 · 2022 峰值 2,538 台、2024 新增 2,070 台", sources: ["温州市经信局 · 智能制造库"] },
+      wenzhou_robots: { title: "温州新增工业机器人 · 有数据的五个年份", sub: "单位：台｜实得年度序列，不外推缺失年份", digest: "当前主图基准：温州有记录的五个年份共新增工业机器人 9,840 台 · 2022 峰值 2,538 台、2024 新增 2,070 台", sources: ["温州市经信局 · 智能制造库"] },
       ningbo_trade: { title: "宁波六区县上半年进出口累计额", sub: "单位：亿元｜同比增速见数据条", digest: "当前主图基准：余姚、慈溪合计占宁波六区县上半年进出口总额 53.7% · 嘉兴对东盟出口 +21.0%", sources: ["宁波市统计局 · 县域外贸库"] }
     };
 
@@ -233,7 +236,7 @@
           var st = study(col.getAttribute("data-study"));
           if (!st) return;
           var h3 = col.querySelector("h3");
-          if (h3) h3.innerHTML = '<a href="reports/' + esc(st.id) + '/">' + esc(st.title) + "</a>";
+          if (h3) h3.innerHTML = '<a href="reports/' + esc(st.id) + '/">' + esc(st.title.replace("四大实测陷阱", "五类实测陷阱")) + "</a>";
           var sum = col.querySelector(".study-summary");
           if (sum) sum.textContent = st.subtitle;
           var rub = col.querySelector(".rubric-tag");
@@ -317,7 +320,7 @@
     var reportForTag = { "智造亩均": "manufacturing", "专精特新": "innovation", "商贸出海": "trade", "阈值拦截": "audit" };
     function newsKey(item) { return item.url || item.matched_source + '|' + item.title; }
     function pulseCard(item) {
-      var origin = item.source === "bocha" ? "实时产业动态" : item.source === "bundle" ? "省平台实证快讯" : "产业动态快照";
+      var origin = item.source === "bocha" ? "收录报道" : item.source === "bundle" ? "省平台实证快讯" : "产业动态快照";
       return '<article class="pulse-card"><p class="pulse-origin">' + esc(origin + ' · ' + (item.site || '') + ' · ' + (item.date || '日期未标注')) + '</p><h3>' + linkNews(item.url, item.title) + '</h3>' +
         (item.matched_source ? '<p class="pulse-ref">同域省表对照 ' + agencyChip(item.matched_source) + '</p>' : '') + '<p>' + esc(item.empirical_note || '关联浙江省数据开放平台同域实证指标。') + '</p></article>';
     }
@@ -354,13 +357,13 @@
     });
     pulseBtn.addEventListener('click', async function () {
       pulseBtn.disabled = true;
-      pulseStatus.textContent = '正在同步…';
+      pulseStatus.textContent = L.state.apiBase ? '正在同步…' : '切换本期快讯…';
       try {
         var item = await L.refreshPulse();
         if (item) prependPulse(item);
         else {
           var snapshots = bundle.live_news || [];
-          if (snapshots.length) prependPulse(snapshots[rotation++ % snapshots.length]);
+          if (snapshots.length) prependPulse(snapshots[++rotation % snapshots.length]);
           pulseStatus.textContent = '静态快照轮播 · 展示已收录产业动态与源表对照';
         }
       } finally { pulseBtn.disabled = false; }
@@ -618,12 +621,12 @@
     function matchStaticPreset(q) {
       var presets = bundle.qa_presets || [];
       if (!presets.length) return null;
-      var text = String(q || "").toLowerCase();
-      if (!text) return presets[0];
+      var text = String(q || "").normalize("NFKC").toLowerCase().trim();
+      if (!text.trim()) return null;
 
       var normalized = text.replace(/[\s？?。！!]+/g, "");
       var exact = presets.find(function (preset) {
-        return [preset.prompt].concat(preset.question_aliases || []).some(function (question) {
+        return [preset.prompt, preset.id, preset.short_label].concat(preset.question_aliases || []).some(function (question) {
           return String(question || "").toLowerCase().replace(/[\s？?。！!]+/g, "") === normalized;
         });
       });
@@ -663,14 +666,13 @@
         if (label && text.indexOf(label) !== -1) score += 4;
         if (score > bestScore) { bestScore = score; best = p; }
       }
-      return best;
+      return bestScore >= 3 ? best : null;
     }
 
     var staticStreamTimer = 0;
     function streamStaticPreset(p) {
       clearInterval(staticStreamTimer);
       staticStreamTimer = 0;
-      C.renderChartByKey(askSvgStage, p.chart_ref, bundle);
       resSources.innerHTML = "<span>权威数据出处：</span>" + (p.sources || []).map(agencyChip).join(" ");
       if (T.reducedMotion()) {
         resText.innerHTML = T.formatRichText(p.answer);
@@ -696,25 +698,57 @@
       }, 26);
     }
 
-    function renderStaticFallback(question, presetOverride) {
-      var p = presetOverride || matchStaticPreset(question);
-      if (!p) return;
+    function clearDesk() {
+      clearInterval(staticStreamTimer);
+      staticStreamTimer = 0;
+      askSvgStage.replaceChildren();
+      askSvgStage.closest(".figure-card").hidden = true;
+      resSources.replaceChildren();
+      resText.replaceChildren();
+      resLink.hidden = true;
+      resLink.removeAttribute("href");
       askDrawer.hidden = false;
-      resMode.textContent = "智能实证研判 · 已核验基准";
+      delete askDrawer.dataset.card;
+      T.hideTip();
+    }
+    function drawAnswer(key) {
+      if (!key) return;
+      C.renderChartByKey(askSvgStage, key, bundle);
+      askSvgStage.closest(".figure-card").hidden = !askSvgStage.firstElementChild;
+    }
+    function renderStaticFallback(question, presetOverride) {
+      clearDesk();
+      var p = presetOverride || matchStaticPreset(question);
+      if (!p) {
+        resMode.textContent = "本期问答库";
+        resBadge.textContent = "未命中";
+        resText.textContent = question.trim()
+          ? "没有匹配到本期问题。试试“用电”“投标”或点选上方的一张问答卡。"
+          : "请输入问题，或从本期问答卡中选一个。";
+        html.setAttribute("data-anim-ready", "true");
+        return;
+      }
+      askDrawer.dataset.card = p.id;
+      resMode.textContent = "本期收录 · " + p.short_label;
       resBadge.textContent = p.badge;
       resLink.href = p.study_link;
+      resLink.hidden = false;
+      drawAnswer(p.id === "q-topic-keqiao" ? "fabric_price_bands" : p.chart_ref);
       streamStaticPreset(p);
     }
 
     async function runAsk(question, presetId) {
       var q = String(question || "").trim();
-      if (!q || askSubmit.disabled) return;
+      if (askSubmit.disabled) return;
       var preset = (bundle.qa_presets || []).find(function (item) { return item.id === presetId; });
       askInput.value = q;
-      askDrawer.hidden = false;
-      askDrawer.scrollIntoView({ behavior: T.reducedMotion() ? "auto" : "smooth", block: "nearest" });
+      clearDesk();
+      requestAnimationFrame(function () {
+        if (!askDrawer.hidden) askDrawer.focus({ preventScroll: true });
+        if (!askDrawer.hidden) askDrawer.scrollIntoView({ behavior: T.reducedMotion() ? "auto" : "smooth", block: "start" });
+      });
       var apiBase = L.state.apiBase;
-      if (!L.state.live || !apiBase) {
+      if (!q || !L.state.live || !apiBase || preset) {
         renderStaticFallback(q, preset);
         return;
       }
@@ -750,8 +784,11 @@
             if (msg.type === "meta") {
               resMode.textContent = "实时大模型流式实证 · " + (msg.provider ? msg.provider + " / " : "") + (msg.model || "LLM");
               resBadge.textContent = msg.badge || "阈值受控核验";
-              if (msg.study_link) resLink.href = msg.study_link;
-              if (msg.chart_ref) C.renderChartByKey(askSvgStage, msg.chart_ref, bundle);
+              if (msg.study_link && /^reports[/](manufacturing|innovation|trade|audit)[/](#[a-z0-9-]+)?$/.test(msg.study_link)) {
+                resLink.href = msg.study_link;
+                resLink.hidden = false;
+              }
+              if (msg.chart_ref) drawAnswer(msg.chart_ref);
               if (msg.sources) {
                 resSources.innerHTML = "<span>命中的本地实证源表：</span>" + msg.sources.map(function (c) { return '<code class="code-chip">' + esc(c) + "</code>"; }).join(" ");
               }
@@ -776,7 +813,7 @@
 
     askForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      runAsk(askInput.value || askInput.placeholder.replace(/^.*例如：/, ""));
+      runAsk(askInput.value);
     });
     var chips = document.querySelectorAll("[data-ask-preset]");
     for (var c = 0; c < chips.length; c++) {
@@ -784,7 +821,17 @@
         chip.addEventListener("click", function () { runAsk(chip.getAttribute("data-prompt"), chip.getAttribute("data-ask-preset")); });
       })(chips[c]);
     }
-    askClose.addEventListener("click", function () { askDrawer.hidden = true; askInput.focus(); });
+    askClose.addEventListener("click", function () {
+      clearInterval(staticStreamTimer);
+      askDrawer.hidden = true;
+      askInput.focus();
+    });
+    // Links can only select a published preset. They never submit free text or call a model.
+    var permalink = (bundle.qa_presets || []).find(function (item) { return item.id === params.get("card"); });
+    if (permalink) {
+      askInput.value = permalink.prompt;
+      renderStaticFallback(permalink.prompt, permalink);
+    }
 
     L.ready.then(function (info) {
       if (info && L.state.live) loadModelSelector(L.state.apiBase);
@@ -812,51 +859,74 @@
     T.countUpAll(document);
     var studyId = bundle.id;
 
-    var mfgBtn = document.getElementById("mfg-calc-btn");
-    if (mfgBtn && studyId === "manufacturing") {
-      var updateMfg = function () {
-        var mu = Math.max(0.1, parseFloat(document.getElementById("inp-land-mu").value) || 15);
-        var va = Math.max(0, parseFloat(document.getElementById("inp-va-wan").value) || 1800);
-        var tax = Math.max(0, parseFloat(document.getElementById("inp-tax-wan").value) || 480);
-        var vaPerMu = (va / mu).toFixed(1);
-        var taxPerMu = (tax / mu).toFixed(1);
-        var vsWz = (((va / mu - 160.3) / 160.3) * 100).toFixed(1);
-        var vsJh = (((va / mu - 97.1) / 97.1) * 100).toFixed(1);
-        var vsHzTax = (((tax / mu - 37.0) / 37.0) * 100).toFixed(1);
-        document.getElementById("mfg-calc-out").innerHTML =
-          "测算结果：企业当前亩均增加值为 <strong>" + vaPerMu + " 万元/亩</strong>（对比金华 2024Q3 基准 97.1 万/亩 <strong>" + (vsJh >= 0 ? "+" : "") + vsJh + "%</strong>，对比温州 2023Q3 标杆 160.3 万/亩 <strong>" + (vsWz >= 0 ? "+" : "") + vsWz + "%</strong>）；" +
-          "亩均税收为 <strong>" + taxPerMu + " 万元/亩</strong>（对比湖州 2024 全年规上均值 37.0 万/亩 <strong>" + (vsHzTax >= 0 ? "+" : "") + vsHzTax + "%</strong>）。";
-      };
-      mfgBtn.addEventListener("click", updateMfg);
-      updateMfg();
+    function numberInput(id, label, positive) {
+      var el = document.getElementById(id);
+      var value = el.valueAsNumber;
+      if (!Number.isFinite(value)) throw new Error("请填写有效的" + label + "。");
+      if (positive && value <= 0) throw new Error(label + "须大于 0。");
+      if (!positive && value < 0) throw new Error(label + "不能为负数。");
+      return value;
+    }
+    function fixed(n, decimals) {
+      if (!Number.isFinite(n) || Math.abs(n) >= 1e15) throw new Error("结果超出显示范围，请检查单位和输入。");
+      var value = n.toFixed(decimals);
+      return n > 0 && Number(value) === 0 ? "低于 " + Math.pow(10, -decimals).toFixed(decimals) : value;
+    }
+    function calculator(id, compute) {
+      var btn = document.getElementById(id + "-calc-btn");
+      var output = document.getElementById(id + "-calc-out");
+      var controls = btn.closest(".tool-controls");
+      function refresh() {
+        try {
+          output.innerHTML = compute();
+          delete output.dataset.invalid;
+        } catch (error) {
+          output.textContent = error.message;
+          output.dataset.invalid = "true";
+        }
+      }
+      controls.addEventListener("input", refresh);
+      controls.addEventListener("change", refresh);
+      controls.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && event.target.nodeName === "INPUT") {
+          event.preventDefault();
+          refresh();
+        }
+      });
+      btn.addEventListener("click", refresh);
+      refresh();
     }
 
-    var innBtn = document.getElementById("inn-calc-btn");
-    if (innBtn && studyId === "innovation") {
-      var updateInn = function () {
-        var rev = Math.max(1, parseFloat(document.getElementById("inp-rev-wan").value) || 5000);
-        var rd = Math.max(0, parseFloat(document.getElementById("inp-rd-wan").value) || 165);
-        var gradeFilter = document.getElementById("inp-park-filter").value;
-        var ratio = ((rd / rev) * 100).toFixed(2);
-        var status = ratio >= 3.0
-          ? "达到常山（3.10%）/ 开化（2.99%）高强度研发梯队，具备冲刺专精特新与高企核心研发指标条件"
-          : (ratio >= 2.0
-            ? "跨过柯城（2.07%）与普陀（1.93%–2.31%）规上基准线，建议进一步归集研发辅助账冲刺 3% 档"
-            : "低于浙江抽检县区 2.0% 规上工业研发强度底线，申报专精特新存在硬指标短板");
-        var parks = (bundle.charts && bundle.charts.park_samples) || [];
-        var matched = parks.filter(function (p) {
-          if (gradeFilter === "high") return /A档|三星|五星/.test(p.grade);
-          if (gradeFilter === "warn") return /C档|D档|一星/.test(p.grade);
+    if (studyId === "manufacturing") {
+      calculator("mfg", function () {
+        var mu = numberInput("inp-land-mu", "用地面积", true);
+        var va = numberInput("inp-va-wan", "年度工业增加值", false);
+        var tax = numberInput("inp-tax-wan", "年度实缴税金", false);
+        return "<p>年度亩均增加值 <strong>" + fixed(va / mu, 1) + " 万元/亩</strong>，年度亩均税收 <strong>" +
+          fixed(tax / mu, 1) + " 万元/亩</strong>。</p>" +
+          "<p>分别用增加值和实缴税金除以用地面积。温州、金华图中的前三季度累计值与全年数口径不同。湖州 2024 年全年亩均税收为 37.0 万元/亩，比较时还需核对行业和统计对象。</p>";
+      });
+    }
+
+    if (studyId === "innovation") {
+      calculator("inn", function () {
+        var rev = numberInput("inp-rev-wan", "营业收入", true);
+        var rd = numberInput("inp-rd-wan", "研发费用", false);
+        var filter = document.getElementById("inp-park-filter").value;
+        var parks = bundle.charts.park_samples.filter(function (p) {
+          if (filter === "high") return /A档/.test(p.grade);
+          if (filter === "warn") return /C档|D档/.test(p.grade);
+          if (filter === "stars") return /星/.test(p.grade);
+          if (filter === "b") return /B档/.test(p.grade);
           return true;
         });
-        document.getElementById("inn-calc-out").innerHTML =
-          "<p>研发自检：当前研发费用占营业收入比重为 <strong>" + ratio + "%</strong> —— " + status + "。</p>" +
-          '<p style="margin-top:0.4rem">匹配载体（' + matched.length + " 家）：" +
-          matched.slice(0, 6).map(function (p) { return esc(p.city) + "·<strong>" + esc(p.park) + "</strong>［" + esc(p.grade) + "］"; }).join("；") + "。</p>";
-      };
-      innBtn.addEventListener("click", updateInn);
-      document.getElementById("inp-park-filter").addEventListener("change", updateInn);
-      updateInn();
+        return "<p>研发费用占营业收入的 <strong>" + fixed(rd / rev * 100, 2) +
+          "%</strong>。同口径的县域数据可作参考，单项占比无法判断企业申报资格。</p>" +
+          "<p>匹配园区 " + parks.length + " 家。星级认定和年度绩效分别标示。</p>" +
+          '<ul class="park-results">' + parks.map(function (p) {
+            return "<li><strong>" + esc(p.park) + "</strong><span>" + esc(p.city) + " · " + esc(p.year) + " · " + esc(p.grade) + "</span></li>";
+          }).join("") + "</ul>";
+      });
     }
 
     var trdSel = document.getElementById("trd-unit-select");
@@ -880,9 +950,13 @@
       var renderSorted = function () {
         var key = audSel.value;
         var regs = (bundle.charts.regions || []).slice().sort(function (a, b) { return Number(b[key]) - Number(a[key]); });
-        var top = regs.slice(0, 4).map(function (r) { return r.region + "（" + r[key] + "）"; }).join("、");
+        var unit = key === "open_valid_pct" ? "%" : " 张";
+        var rows = regs.map(function (r) {
+          return "<li><span>" + esc(r.region) + "</span><strong>" + esc(T.fmt(r[key])) + unit + "</strong></li>";
+        });
         document.getElementById("aud-calc-out").innerHTML =
-          "按所选口径排序前列地区：<strong>" + esc(top) + "</strong>。全量 12 个省市节点明细见下方数据表。";
+          "<p>按所选指标从高到低排列。并列时保留原表顺序。省本级单独统计。</p>" +
+          '<ol class="region-results">' + rows.join("") + "</ol>";
       };
       audSel.addEventListener("change", renderSorted);
       renderSorted();

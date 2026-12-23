@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="194" viewBox="0 0 800 194" role="img" aria-labelledby="t">
+<title id="t">阈值 · 浙江读数指南 · 浙江读数指南 · 103.0 → 160.3   +55.6%</title>
+<defs><pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" fill="none" stroke="#F1F5F9" stroke-width="1.5"/></pattern></defs>
+<rect width="800" height="194" fill="#FFFFFF"/>
+<rect x="1" y="1" width="798" height="192" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.5"/>
+<g fill="#0F172A" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect x="35" y="32" width="10" height="10" fill="#C2410C"/>
+<text x="57" y="44" font-size="17" font-weight="600" fill="#334155">浙江读数指南</text>
+<text x="32" y="108" font-size="45" font-weight="650">阈值 · 浙江读数指南</text>
+<text x="35" y="157" fill="#C2410C" font-size="18" font-weight="600" font-family="Consolas, Cascadia Code, monospace">103.0 → 160.3   +55.6%</text>
+</g>
+<path d="M507 25V169" fill="none" stroke="#CBD5E1"/>
+<g transform="translate(536 25)" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="square">
+<g fill="none" stroke="#0F172A" stroke-width="2.2"><path d="M21 21h175v104H21zM21 46h175M39 61v48h139M32 33h34m9 0h8m77 0h20"/><path d="M49 75h74M49 96h116" stroke-width="11" stroke="#C2410C"/><path d="M123 65V55h42v31" stroke-dasharray="4 3"/><path d="m158 79 7 7 7-7"/></g></g>
+</svg>
